@@ -68,18 +68,29 @@ Kirigami.OverlayDrawer {
     Component {
         id: markerDelegateComponent
         Kirigami.SwipeListItem {
+            id: swipeItem
             topPadding: 2
             bottomPadding: 2
-            supportsMouseEvents: true
+            alwaysVisibleActions: false
             onPressed: {
                 prompter.goTo(model.position)
                 if (!pinButton.checked)
                     markersDrawer.close()
             }
             Label {
-                x: 10
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.leftMargin: 11
+                anchors.rightMargin: Kirigami.Settings.isMobile ? 39 : (swipeItem.containsMouse ? 122 : 8)
                 anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
                 text: (model.keyLetter ? "(" + model.keyLetter + ") " : "") + model.text
+                Behavior on anchors.rightMargin {
+                    enabled: !Kirigami.Settings.isMobile
+                    animation: NumberAnimation {
+                        duration: Units.ShortDuration
+                    }
+                }
             }
             actions: [
             /*Kirigami.Action {
