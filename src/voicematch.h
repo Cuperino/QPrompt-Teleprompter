@@ -16,6 +16,8 @@ constexpr int MID_FORWARD_WORDS = 12;   // entro questa distanza avanti bastano 
 constexpr int MID_BACKWARD_WORDS = 8;   // idem all'indietro
 constexpr int FAR_BACKWARD_WORDS = 25;  // rilettura di una frase precedente: bastano 3 parole di fila, con conferma
 constexpr int PENDING_TOLERANCE_WORDS = 2;
+constexpr int TAIL_SCORE_WORDS = 6; // quante delle ultime parole sentite entrano nel punteggio
+constexpr int MAX_SCRIPT_GAP = 2;   // parole dello script che posso saltare tra due parole sentite (parlo veloce, Vosk ne perde)
 
 // Parole = sequenze di lettere e cifre; apostrofi e punteggiatura separano, uguale per script e voce.
 inline QStringList tokens(const QString &text)
@@ -69,29 +71,31 @@ public:
         if (joined == m_lastHeard && !isFinal)
             return -1;
         m_lastHeard = joined;
-        const int tailMax = qMin(int(heard.size()), MAX_TAIL_WORDS);
         const int total = int(m_words.size());
         const int from = qMax(0, m_next - LOOKBACK_WORDS);
         const int to = qMin(total, m_next + LOOKAHEAD_WORDS);
-        for (int k = tailMax; k >= 1; --k) {
+        {
             int best = -1;
+            int bestScore = 0;
             int bestDistance = INT_MAX;
-            for (int j = from + k - 1; j < to; ++j) {
-                if (wordsNeeded(j + 1 - m_next) > k)
-                    continue;
-                bool ok = true;
-                for (int t = 0; t < k && ok; ++t)
-                    ok = m_words.at(j - t) == heard.at(heard.size() - 1 - t);
-                if (!ok)
-                    continue;
-                const int distance = qAbs(j + 1 - m_next);
-                if (distance < bestDistance) {
-                    best = j;
-                    bestDistance = distance;
+            // Se l'ultima parola sentita è sbagliata provo anche senza di essa.
+            for (int drop = 0; drop <= 1; ++drop) {
+                for (int j = from; j < to; ++j) {
+                    const int score = matchScore(heard, drop, j);
+                    if (score == 0 || score < wordsNeeded(j + 1 - m_next))
+                        continue;
+                    const int distance = qAbs(j + 1 - m_next);
+                    if (score > bestScore || (score == bestScore && distance < bestDistance)) {
+                        best = j;
+                        bestScore = score;
+                        bestDistance = distance;
+                    }
                 }
+                if (best >= 0)
+                    break;
             }
             if (best < 0)
-                continue;
+                return -1;
             if (best + 1 == m_next)
                 return -1; // già qui
             const int delta = best + 1 - m_next;
@@ -110,6 +114,27 @@ public:
             return best;
         }
         return -1;
+    }
+
+    // Quante parole sentite (fino a TAIL_SCORE_WORDS) ritrovo, in ordine, nello script che finisce in j.
+    // Tollera parole sentite in più e parole dello script saltate. La parola finale deve coincidere.
+    int matchScore(const QStringList &heard, int drop, int j) const
+    {
+        const int last = int(heard.size()) - 1 - drop;
+        if (last < 0 || m_words.at(j) != heard.at(last))
+            return 0;
+        int score = 1;
+        int p = j - 1;
+        for (int t = last - 1; t >= 0 && t > last - TAIL_SCORE_WORDS; --t) {
+            for (int q = p; q >= 0 && q >= p - MAX_SCRIPT_GAP; --q) {
+                if (m_words.at(q) == heard.at(t)) {
+                    ++score;
+                    p = q - 1;
+                    break;
+                }
+            }
+        }
+        return score;
     }
 
 private:

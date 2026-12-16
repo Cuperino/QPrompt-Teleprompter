@@ -1534,10 +1534,20 @@ void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
         qWarning().noquote() << "VOCE" << (isFinal ? "F" : "p") << text << "-> parola" << index << "prossima" << m_voiceMatcher.nextIndex();
     if (index < 0 || index >= m_voiceWordPositions.size())
         return;
-    // Finita l'ultima parola della riga: la riga attiva passa subito alla successiva.
+    // A fine riga la riga attiva passa subito alla successiva, senza aspettare l'ultima parola (Vosk la riconosce in ritardo):
+    // basta l'ultima, oppure la penultima se la riga ha almeno 3 parole.
     int target = index;
-    if (index + 1 < m_voiceWordPositions.size() && m_voiceWordBlocks.at(index + 1) != m_voiceWordBlocks.at(index))
-        target = index + 1;
+    const int totalWords = int(m_voiceWordPositions.size());
+    int nextBlockStart = index + 1;
+    while (nextBlockStart < totalWords && m_voiceWordBlocks.at(nextBlockStart) == m_voiceWordBlocks.at(index))
+        ++nextBlockStart;
+    int blockStart = index;
+    while (blockStart > 0 && m_voiceWordBlocks.at(blockStart - 1) == m_voiceWordBlocks.at(index))
+        --blockStart;
+    const int remaining = nextBlockStart - index - 1;
+    const int blockLength = nextBlockStart - blockStart;
+    if (nextBlockStart < totalWords && (remaining == 0 || (remaining == 1 && blockLength >= 3)))
+        target = nextBlockStart;
     m_voiceLastIndex = index;
     m_voicePosition = m_voiceWordPositions.at(target);
     Q_EMIT voicePositionChanged();
