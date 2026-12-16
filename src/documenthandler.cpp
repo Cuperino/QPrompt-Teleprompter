@@ -1447,6 +1447,31 @@ QString voiceModelPath()
 }
 } // namespace
 
+void DocumentHandler::ensureVoiceFollower()
+{
+    if (m_voice)
+        return;
+    auto *follower = new VoiceFollower(voiceModelPath());
+    follower->moveToThread(&m_voiceThread);
+    connect(&m_voiceThread, &QThread::finished, follower, &QObject::deleteLater);
+    connect(follower, &VoiceFollower::heard, this, &DocumentHandler::onVoiceHeard);
+    connect(follower, &VoiceFollower::failed, this, &DocumentHandler::voiceFailed);
+    connect(follower, &VoiceFollower::speakingChanged, this, [this](bool speaking) {
+        m_voiceSpeaking = speaking;
+        if (!speaking)
+            advanceVoiceLineIfDone();
+        Q_EMIT voiceSpeakingChanged();
+    });
+    m_voice = follower;
+    m_voiceThread.start();
+}
+
+void DocumentHandler::preloadVoice()
+{
+    ensureVoiceFollower();
+    QMetaObject::invokeMethod(m_voice, "preload", Qt::QueuedConnection);
+}
+
 void DocumentHandler::setVoiceListening(bool listening)
 {
     if (m_voiceListening == listening)
@@ -1473,21 +1498,7 @@ void DocumentHandler::setVoiceListening(bool listening)
             ++startIndex;
         m_voiceMatcher.setWords(words, startIndex);
         m_voiceLastIndex = startIndex - 1;
-        if (!m_voice) {
-            auto *follower = new VoiceFollower(voiceModelPath());
-            follower->moveToThread(&m_voiceThread);
-            connect(&m_voiceThread, &QThread::finished, follower, &QObject::deleteLater);
-            connect(follower, &VoiceFollower::heard, this, &DocumentHandler::onVoiceHeard);
-            connect(follower, &VoiceFollower::failed, this, &DocumentHandler::voiceFailed);
-            connect(follower, &VoiceFollower::speakingChanged, this, [this](bool speaking) {
-                m_voiceSpeaking = speaking;
-                if (!speaking)
-                    advanceVoiceLineIfDone();
-                Q_EMIT voiceSpeakingChanged();
-            });
-            m_voice = follower;
-            m_voiceThread.start();
-        }
+        ensureVoiceFollower();
         QMetaObject::invokeMethod(m_voice, "start", Qt::QueuedConnection);
     } else if (m_voice) {
         QMetaObject::invokeMethod(m_voice, "stop", Qt::QueuedConnection);
@@ -1536,6 +1547,7 @@ void DocumentHandler::setVoiceListening(bool)
 {
     Q_EMIT voiceFailed(QStringLiteral("Scorrimento a voce non incluso in questa build"));
 }
+void DocumentHandler::preloadVoice() {}
 void DocumentHandler::onVoiceHeard(const QString &, bool) {}
 #endif
 

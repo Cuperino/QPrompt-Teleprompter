@@ -750,6 +750,8 @@ Flickable {
 
     // Scorrimento a voce: il microfono si accende solo mentre il teleprompter è in marcia.
     property bool voiceFollow: false
+    // Il modello vocale è grande: lo carico appena attivi il microfono, prima di avviare lo scorrimento.
+    onVoiceFollowChanged: if (voiceFollow) document.preloadVoice()
     Binding {
         target: document
         property: "voiceListening"

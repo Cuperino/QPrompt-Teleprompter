@@ -18,6 +18,7 @@ public:
     ~VoiceFollower() override;
 
 public Q_SLOTS:
+    void preload(); // carica il modello in anticipo (richiede alcuni secondi)
     void start();
     void stop();
 

@@ -238,6 +238,7 @@ public:
     void setKaraokeEnabled(bool enabled);
     int karaokePosition() const { return m_karaokePosition; }
     void setKaraokePosition(int position);
+    Q_INVOKABLE void preloadVoice();
     bool voiceListening() const { return m_voiceListening; }
     void setVoiceListening(bool listening);
     int voicePosition() const { return m_voicePosition; }
@@ -396,6 +397,7 @@ private:
     int m_voiceLastIndex = -1; // ultima parola dello script riconosciuta
     void advanceVoiceLineIfDone();
     void onVoiceHeard(const QString &text, bool isFinal);
+    void ensureVoiceFollower();
     bool m_spellCheckEnabled = true;
 #endif
 

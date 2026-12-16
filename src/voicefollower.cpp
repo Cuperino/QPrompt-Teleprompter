@@ -29,18 +29,23 @@ VoiceFollower::~VoiceFollower()
         vosk_model_free(m_model);
 }
 
+void VoiceFollower::preload()
+{
+    if (m_model)
+        return;
+    vosk_set_log_level(VOSK_LOG_LEVEL_QUIET);
+    m_model = vosk_model_new(m_modelPath.toUtf8().constData());
+    if (!m_model)
+        Q_EMIT failed(QStringLiteral("Modello Vosk non trovato: ") + m_modelPath);
+}
+
 void VoiceFollower::start()
 {
     if (m_source)
         return;
-    if (!m_model) {
-        vosk_set_log_level(VOSK_LOG_LEVEL_QUIET);
-        m_model = vosk_model_new(m_modelPath.toUtf8().constData());
-        if (!m_model) {
-            Q_EMIT failed(QStringLiteral("Modello Vosk non trovato: ") + m_modelPath);
-            return;
-        }
-    }
+    preload();
+    if (!m_model)
+        return;
     const QAudioDevice device = QMediaDevices::defaultAudioInput();
     if (device.isNull()) {
         Q_EMIT failed(QStringLiteral("Nessun microfono disponibile"));
