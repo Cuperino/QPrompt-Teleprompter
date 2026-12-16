@@ -89,6 +89,7 @@ class SpellHighlighter;
 #endif
 #include <QFont>
 #include <QQuickTextDocument>
+#include <QSyntaxHighlighter>
 #include <QTextCursor>
 #include <QTextDocument>
 
@@ -101,6 +102,8 @@ class DocumentHandler : public QObject
 
     Q_PROPERTY(QQuickTextDocument *document READ document WRITE setDocument NOTIFY documentChanged)
     Q_PROPERTY(int cursorPosition READ cursorPosition WRITE setCursorPosition NOTIFY cursorPositionChanged)
+    Q_PROPERTY(bool karaokeEnabled READ karaokeEnabled WRITE setKaraokeEnabled NOTIFY karaokeEnabledChanged)
+    Q_PROPERTY(int karaokePosition READ karaokePosition WRITE setKaraokePosition NOTIFY karaokePositionChanged)
     Q_PROPERTY(int selectionStart READ selectionStart WRITE setSelectionStart NOTIFY selectionStartChanged)
     Q_PROPERTY(int selectionEnd READ selectionEnd WRITE setSelectionEnd NOTIFY selectionEndChanged)
 
@@ -224,6 +227,12 @@ public:
 
     Q_INVOKABLE void paste(bool withoutFormating);
     Q_INVOKABLE void paste();
+    Q_INVOKABLE void formatForReading();
+    void formatRangeForReading(int start, int end);
+    bool karaokeEnabled() const { return m_karaokeEnabled; }
+    void setKaraokeEnabled(bool enabled);
+    int karaokePosition() const { return m_karaokePosition; }
+    void setKaraokePosition(int position);
     Q_INVOKABLE QPoint replaceSelected(QString text);
     Q_INVOKABLE long replaceAll(const QString &searchedText, const QString &replacementText, bool regEx);
     Q_INVOKABLE QString selectedHtml() const;
@@ -283,6 +292,8 @@ Q_SIGNALS:
     void aboutToReload();
     void documentChanged();
     void cursorPositionChanged();
+    void karaokeEnabledChanged();
+    void karaokePositionChanged();
     void selectionStartChanged();
     void selectionEndChanged();
 
@@ -356,6 +367,10 @@ private:
 #ifdef HUNSPELL_ENABLED
     std::unique_ptr<SpellChecker> m_spellChecker;
     std::unique_ptr<SpellHighlighter> m_spellHighlighter;
+    std::unique_ptr<QSyntaxHighlighter> m_karaokeHighlighter;
+    bool m_karaokeEnabled = false;
+    int m_karaokePosition = 0;
+    int m_karaokeBlock = -1;
     bool m_spellCheckEnabled = true;
 #endif
 

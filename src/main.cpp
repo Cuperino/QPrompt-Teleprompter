@@ -136,7 +136,9 @@ Q_DECL_EXPORT int main(int argc, char *argv[])
     // The following code forces the use of a specific language.
     QString language = settings.value("ui/language", "").toString();
     if (language.isEmpty()) {
-        if (translator.load(QLatin1String(":/i18n/qprompt_en.qm")))
+        // Nessuna lingua forzata: usa la lingua di sistema, con ripiego sull'inglese.
+        if (translator.load(QLocale::system(), QStringLiteral("qprompt"), QStringLiteral("_"), QStringLiteral(":/i18n"))
+            || translator.load(QLatin1String(":/i18n/qprompt_en.qm")))
             app.installTranslator(&translator);
     }
     else {

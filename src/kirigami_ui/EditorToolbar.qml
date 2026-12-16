@@ -330,6 +330,16 @@ ToolBar {
                 enabled: viewport.prompter.editor.canRedo
                 onClicked: viewport.prompter.editor.redo()
             }
+            ToolButton {
+                ToolTip.text: qsTr("Format text for easier reading", "Editor toolbar button tooltip")
+                ToolTip.visible: hovered
+                ToolTip.delay: Kirigami.Units.toolTipDelay
+                text: "\u00B6"
+                contentItem: Loader { sourceComponent: textComponent }
+                font.pointSize: 13
+                focusPolicy: Qt.TabFocus
+                onClicked: viewport.prompter.document.formatForReading()
+            }
             ToolSeparator {
                 contentItem.visible: undoRedoRow.y === editRow.y
                 Material.theme: Material.Dark

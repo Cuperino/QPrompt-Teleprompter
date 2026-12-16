@@ -192,6 +192,43 @@ MarkersModel *DocumentHandler::markers() const
     return _markersModel;
 }
 
+namespace {
+constexpr QRgb KARAOKE_PAST_RGB = 0xFF7A7A7A;
+constexpr QRgb KARAOKE_ACTIVE_RGB = 0xFFFFD400;
+constexpr QRgb KARAOKE_FUTURE_RGB = 0xFFFFFFFF;
+
+// Colora le righe in base a quella letta ora: già lette grigie, attiva gialla, da leggere bianche.
+// Usa i formati aggiuntivi del layout: non modifica il documento né la cronologia di annullamento.
+class KaraokeHighlighter : public QSyntaxHighlighter
+{
+public:
+    using QSyntaxHighlighter::QSyntaxHighlighter;
+    void setState(bool enabled, int activeBlock)
+    {
+        if (enabled == m_enabled && activeBlock == m_activeBlock)
+            return;
+        m_enabled = enabled;
+        m_activeBlock = activeBlock;
+        rehighlight();
+    }
+
+protected:
+    void highlightBlock(const QString &text) override
+    {
+        if (!m_enabled || text.isEmpty())
+            return;
+        const int number = currentBlock().blockNumber();
+        QTextCharFormat format;
+        format.setForeground(QColor::fromRgba(number < m_activeBlock ? KARAOKE_PAST_RGB : (number == m_activeBlock ? KARAOKE_ACTIVE_RGB : KARAOKE_FUTURE_RGB)));
+        setFormat(0, text.length(), format);
+    }
+
+private:
+    bool m_enabled = false;
+    int m_activeBlock = -1;
+};
+} // namespace
+
 void DocumentHandler::setDocument(QQuickTextDocument *document)
 {
     if (document == m_document)
@@ -217,6 +254,8 @@ void DocumentHandler::setDocument(QQuickTextDocument *document)
             m_spellHighlighter->setEnabled(m_spellCheckEnabled);
         }
 #endif
+        m_karaokeHighlighter = std::make_unique<KaraokeHighlighter>(m_document->textDocument());
+        setKaraokePosition(m_karaokePosition);
     }
     Q_EMIT documentChanged();
 }
@@ -1367,20 +1406,151 @@ void DocumentHandler::paste(bool withoutFormating = false)
 #endif
     const QMimeData *mimeData = clipboard->mimeData();
 
+    QTextCursor pasteCursor = this->textCursor();
+    const int pasteStart = qMin(pasteCursor.anchor(), pasteCursor.position());
+    bool pastedText = false;
     if (mimeData->hasHtml()) {
         if (withoutFormating)
-            this->textCursor().insertText(mimeData->text());
+            pasteCursor.insertText(mimeData->text());
         else {
             QString filteredHtml = this->filterHtml(mimeData->html());
-            this->textCursor().insertHtml(filteredHtml);
+            pasteCursor.insertHtml(filteredHtml);
         }
-    } else if (mimeData->hasText())
-        this->textCursor().insertText(mimeData->text());
+        pastedText = true;
+    } else if (mimeData->hasText()) {
+        pasteCursor.insertText(mimeData->text());
+        pastedText = true;
+    }
+    // Formattazione automatica per la lettura sul testo appena incollato.
+    if (pastedText)
+        formatRangeForReading(pasteStart, pasteCursor.position());
     // Moved image test to last because having it first breaks pasting from AbiWord
-    else if (mimeData->hasImage()) {
+    if (!pastedText && mimeData->hasImage()) {
         // Dev: Add image support
         // setPixmap(qvariant_cast<QPixmap>(mimeData->imageData()));
     }
+}
+
+void DocumentHandler::setKaraokeEnabled(bool enabled)
+{
+    if (m_karaokeEnabled == enabled)
+        return;
+    m_karaokeEnabled = enabled;
+    setKaraokePosition(m_karaokePosition);
+    Q_EMIT karaokeEnabledChanged();
+}
+
+void DocumentHandler::setKaraokePosition(int position)
+{
+    m_karaokePosition = position;
+    QTextDocument *doc = textDocument();
+    if (!doc || !m_karaokeHighlighter)
+        return;
+    const int block = doc->findBlock(qBound(0, position, qMax(0, doc->characterCount() - 1))).blockNumber();
+    static_cast<KaraokeHighlighter *>(m_karaokeHighlighter.get())->setState(m_karaokeEnabled, block);
+    Q_EMIT karaokePositionChanged();
+}
+
+namespace {
+constexpr int READING_MAX_WORDS_PER_LINE = 4;
+constexpr int READING_SOFT_BREAK_WORDS = 1;
+constexpr int READING_LINE_HEIGHT_PERCENT = 150;
+constexpr int READING_BLOCK_MARGIN_PX = 6;
+
+// Parole che terminano con punto ma non chiudono la frase (abbreviazioni, numeri ordinali).
+bool endsWithAbbreviation(const QString &word)
+{
+    static const QRegularExpression abbreviation(QStringLiteral("^(?:[A-Za-zÀ-ÿ]{1,3}|\\d+|ecc|pag|tel|art|dott|prof|sig|ing|avv|cfr|es|vs|etc)\\.$"),
+                                                 QRegularExpression::CaseInsensitiveOption);
+    return abbreviation.match(word).hasMatch();
+}
+
+// Divide un paragrafo in righe brevi: una frase per riga, frasi lunghe spezzate a virgole e dopo ~10 parole.
+QStringList readingLines(const QString &paragraph)
+{
+    QStringList lines;
+    QStringList current;
+    const QStringList words = paragraph.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    const auto flush = [&]() {
+        if (!current.isEmpty()) {
+            lines << current.join(QLatin1Char(' '));
+            current.clear();
+        }
+    };
+    for (const QString &word : words) {
+        current << word;
+        const QChar last = word.back();
+        const bool sentenceEnd = (last == QLatin1Char('.') || last == QLatin1Char('!') || last == QLatin1Char('?') || last == QChar(0x2026))
+            && !(last == QLatin1Char('.') && endsWithAbbreviation(word));
+        const bool softBreak = (last == QLatin1Char(',') || last == QLatin1Char(';') || last == QLatin1Char(':')) && current.size() >= READING_SOFT_BREAK_WORDS;
+        if (sentenceEnd || softBreak || current.size() >= READING_MAX_WORDS_PER_LINE)
+            flush();
+    }
+    flush();
+    return lines;
+}
+
+QString reformatForReading(QString text)
+{
+    text.replace(QStringLiteral("\r\n"), QStringLiteral("\n")).replace(QLatin1Char('\r'), QLatin1Char('\n'));
+    text.replace(QChar(0x2029), QLatin1Char('\n')).replace(QChar(0x2028), QLatin1Char('\n'));
+    text.replace(QChar(0x00A0), QLatin1Char(' ')).replace(QChar(0x2019), QLatin1Char('\'')).replace(QChar(0x2018), QLatin1Char('\''));
+    text.replace(QChar(0x200B), QString());
+    // Paragrafi = blocchi separati da una o più righe vuote; a capo singoli dentro un paragrafo sono solo spazi.
+    const QStringList paragraphs = text.split(QRegularExpression(QStringLiteral("\\n[ \\t]*\\n+")), Qt::SkipEmptyParts);
+    QStringList out;
+    for (QString paragraph : paragraphs) {
+        paragraph.replace(QRegularExpression(QStringLiteral("\\s+")), QStringLiteral(" "));
+        paragraph = paragraph.trimmed();
+        if (paragraph.isEmpty())
+            continue;
+        // Spazi prima della punteggiatura e punteggiatura senza spazio dopo.
+        paragraph.replace(QRegularExpression(QStringLiteral(" +([,;:.!?])")), QStringLiteral("\\1"));
+        paragraph.replace(QRegularExpression(QStringLiteral("([,;:!?])(?=[A-Za-zÀ-ÿ])")), QStringLiteral("\\1 "));
+        out << readingLines(paragraph).join(QLatin1Char('\n'));
+    }
+    // Una riga vuota tra un blocco e l'altro.
+    return out.join(QStringLiteral("\n\n"));
+}
+} // namespace
+
+void DocumentHandler::formatRangeForReading(int start, int end)
+{
+    QTextDocument *doc = textDocument();
+    if (!doc || end <= start)
+        return;
+    QTextCursor cursor(doc);
+    cursor.setPosition(start);
+    cursor.setPosition(end, QTextCursor::KeepAnchor);
+    const QString original = cursor.selectedText();
+    const QString formatted = reformatForReading(original);
+    if (formatted.isEmpty() || formatted == original)
+        return;
+    cursor.joinPreviousEditBlock();
+    // Mantiene carattere, dimensione e colore dell'inizio della selezione.
+    QTextCursor probe(doc);
+    probe.setPosition(start + 1);
+    const QTextCharFormat charFormat = probe.charFormat();
+    cursor.removeSelectedText();
+    const int insertStart = cursor.position();
+    cursor.insertText(formatted, charFormat);
+    // Interlinea ampia e piccolo spazio sotto ogni riga.
+    QTextCursor fmt(doc);
+    fmt.setPosition(insertStart);
+    fmt.setPosition(cursor.position(), QTextCursor::KeepAnchor);
+    QTextBlockFormat blockFormat;
+    blockFormat.setLineHeight(READING_LINE_HEIGHT_PERCENT, QTextBlockFormat::ProportionalHeight);
+    blockFormat.setBottomMargin(READING_BLOCK_MARGIN_PX);
+    fmt.mergeBlockFormat(blockFormat);
+    cursor.endEditBlock();
+}
+
+void DocumentHandler::formatForReading()
+{
+    QTextDocument *doc = textDocument();
+    if (!doc)
+        return;
+    formatRangeForReading(0, doc->characterCount() - 1);
 }
 
 void DocumentHandler::paste()

@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/documenthandler.cpp" line="1993"/>
         <source>Prompting started at least once</source>
-        <translation type="unfinished"></translation>
+        <translation>Il teleprompter è stato avviato almeno una volta</translation>
     </message>
 </context>
 <context>
@@ -38,43 +38,43 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="190"/>
         <source>Marker list</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Elenco dei marcatori</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="207"/>
         <source>Find and replace</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Trova e sostituisci</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="222"/>
         <source>Toggle marker</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi/rimuovi marcatore</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="236"/>
         <source>Named marker</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Marcatore con nome</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="280"/>
         <source>Previous marker</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Marcatore precedente</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="292"/>
         <source>Next marker</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Marcatore successivo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="311"/>
         <source>Undo</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="323"/>
@@ -86,19 +86,19 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="343"/>
         <source>Copy</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Copia</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="356"/>
         <source>Cut</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="369"/>
         <source>Paste</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Incolla</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="395"/>
@@ -124,7 +124,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="412"/>
         <source>&amp;Justify</source>
         <comment>Editor actions. Text alignment.</comment>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Giustifica</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="419"/>
@@ -133,48 +133,48 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="465"/>
         <source>Text alignment</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Allineamento del testo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="489"/>
         <source>Bold</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Grassetto</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="503"/>
         <source>Italic</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Corsivo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="517"/>
         <source>Underline</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Sottolineato</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="531"/>
         <source>Strikethrough</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Barrato</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="545"/>
         <source>Subscript or superscript</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pedice o apice</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="566"/>
         <source>Capitalization</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Maiuscole/minuscole</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="652"/>
         <source>Active font: %0</source>
-        <translation type="unfinished"></translation>
+        <translation>Carattere attivo: %0</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="659"/>
@@ -227,73 +227,73 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="700"/>
         <source>Font family</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Famiglia di caratteri</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="713"/>
         <source>Text color</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Colore del testo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="749"/>
         <source>Text highlight</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Evidenziazione del testo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="793"/>
         <source>Align left</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Allinea a sinistra</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="812"/>
         <source>Align center</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Allinea al centro</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="826"/>
         <source>Align right</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Allinea a destra</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="846"/>
         <source>Justify</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Giustifica</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="869"/>
         <source>Scroll wheel settings</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni della rotellina</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="884"/>
         <source>Window stay on top</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Finestra sempre in primo piano</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="897"/>
         <source>Text spacing options</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di spaziatura del testo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="925"/>
         <source>Motion options</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di movimento</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="971"/>
         <source>Prompter goes forward only</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Il teleprompter va solo avanti</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="985"/>
@@ -305,7 +305,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1011"/>
         <source>Opacity options</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Opzioni di opacità</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1112"/>
@@ -317,7 +317,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1139"/>
         <source>Switch between small and large font while editing</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Passa tra carattere piccolo e grande durante la modifica</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1259"/>
@@ -330,7 +330,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1310"/>
         <source>Line height</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Altezza della riga</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1396"/>
@@ -342,7 +342,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1430"/>
         <source>Paragraph spacing</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura tra paragrafi</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1517"/>
@@ -354,7 +354,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1551"/>
         <source>Word spacing</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura tra parole</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1639"/>
@@ -366,31 +366,31 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1671"/>
         <source>Toggle overlaid bars</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra/nascondi le barre sovrapposte</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1765"/>
         <source>Bars opacity &lt;pre&gt;%1&lt;/pre&gt;</source>
         <comment>Opacity {TRANSPARENCY_PERCENTAGE}</comment>
-        <translation type="unfinished"></translation>
+        <translation>Opacità delle barre &lt;pre&gt;%1&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1798"/>
         <source>Bars brightness</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Luminosità delle barre</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1891"/>
         <source>Bars brightness &lt;pre&gt;%1&lt;/pre&gt;</source>
         <comment>Brightness {TRANSPARENCY_PERCENTAGE}</comment>
-        <translation type="unfinished"></translation>
+        <translation>Luminosità delle barre &lt;pre&gt;%1&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="1924"/>
         <source>Letter spacing</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Spaziatura tra lettere</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2011"/>
@@ -402,7 +402,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2043"/>
         <source>Step speed</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Velocità del passo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2130"/>
@@ -414,7 +414,7 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2164"/>
         <source>Step acceleration</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Accelerazione del passo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2251"/>
@@ -426,30 +426,36 @@
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2276"/>
         <source>Auto reload settings</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni di ricaricamento automatico</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2289"/>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2308"/>
         <source>Reload now</source>
         <comment>Editor toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ricarica ora</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2324"/>
         <source>OBS: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>OBS: %1</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2335"/>
         <source>System Commands Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di sistema attivi</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/EditorToolbar.qml" line="2280"/>
         <source>Next reload starts at &lt;pre&gt;%1&lt;/pre&gt;</source>
         <comment>Next reload starts at 10:11:12</comment>
         <translation type="unfinished">Prossimo ricaricamento inizia alle &lt;pre&gt;%1&lt;/pre&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/kirigami_ui/EditorToolbar.qml" line="333"/>
+        <source>Format text for easier reading</source>
+        <extracomment>Editor toolbar button tooltip</extracomment>
+        <translation>Formatta il testo per leggerlo meglio</translation>
     </message>
 </context>
 <context>
@@ -482,49 +488,49 @@
         <location filename="../src/prompter/Find.qml" line="181"/>
         <source>Show replace options</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra le opzioni di sostituzione</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="209"/>
         <source>Previous match</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Corrispondenza precedente</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="218"/>
         <source>Next match</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Corrispondenza successiva</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="228"/>
         <source>Regular expressions</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Espressioni regolari</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="242"/>
         <source>Hide replace options</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Nascondi le opzioni di sostituzione</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="266"/>
         <source>Replace previous match</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci la corrispondenza precedente</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="275"/>
         <source>Replace next match</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci la corrispondenza successiva</translation>
     </message>
     <message>
         <location filename="../src/prompter/Find.qml" line="284"/>
         <source>Replace all matches</source>
         <comment>Find toolbar button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Sostituisci tutte le corrispondenze</translation>
     </message>
 </context>
 <context>
@@ -532,7 +538,7 @@
     <message>
         <location filename="../src/globalhotkeys.cpp" line="70"/>
         <source>Toggle Prompter</source>
-        <translation type="unfinished"></translation>
+        <translation>Attiva/disattiva il teleprompter</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="71"/>
@@ -547,7 +553,7 @@
     <message>
         <location filename="../src/globalhotkeys.cpp" line="73"/>
         <source>Pause</source>
-        <translation type="unfinished"></translation>
+        <translation>Pausa</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="74"/>
@@ -572,127 +578,127 @@
     <message>
         <location filename="../src/globalhotkeys.cpp" line="78"/>
         <source>Skip Backwards</source>
-        <translation type="unfinished"></translation>
+        <translation>Salta indietro</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="79"/>
         <source>Skip Forwards</source>
-        <translation type="unfinished"></translation>
+        <translation>Salta avanti</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="80"/>
         <source>Previous Marker</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcatore precedente</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="81"/>
         <source>Next Marker</source>
-        <translation type="unfinished"></translation>
+        <translation>Marcatore successivo</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="82"/>
         <source>Set Velocity to -10</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -10</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="83"/>
         <source>Set Velocity to -9</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -9</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="84"/>
         <source>Set Velocity to -8</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -8</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="85"/>
         <source>Set Velocity to -7</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -7</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="86"/>
         <source>Set Velocity to -6</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -6</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="87"/>
         <source>Set Velocity to -5</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -5</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="88"/>
         <source>Set Velocity to -4</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -4</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="89"/>
         <source>Set Velocity to -3</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -3</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="90"/>
         <source>Set Velocity to -2</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -2</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="91"/>
         <source>Set Velocity to -1</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -1</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="92"/>
         <source>Set Velocity to 0</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 0</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="93"/>
         <source>Set Velocity to 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 1</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="94"/>
         <source>Set Velocity to 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 2</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="95"/>
         <source>Set Velocity to 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 3</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="96"/>
         <source>Set Velocity to 4</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 4</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="97"/>
         <source>Set Velocity to 5</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 5</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="98"/>
         <source>Set Velocity to 6</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 6</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="99"/>
         <source>Set Velocity to 7</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 7</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="100"/>
         <source>Set Velocity to 8</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 8</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="101"/>
         <source>Set Velocity to 9</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 9</translation>
     </message>
     <message>
         <location filename="../src/globalhotkeys.cpp" line="102"/>
         <source>Set Velocity to 10</source>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a 10</translation>
     </message>
 </context>
 <context>
@@ -711,7 +717,7 @@
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="62"/>
         <source>Global Hotkeys</source>
-        <translation type="unfinished"></translation>
+        <translation>Scorciatoie globali</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="325"/>
@@ -948,61 +954,61 @@
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1062"/>
         <source>Set velocity to -1</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -1</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1070"/>
         <source>Set velocity to -2</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -2</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1078"/>
         <source>Set velocity to -3</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -3</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1086"/>
         <source>Set velocity to -4</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -4</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1094"/>
         <source>Set velocity to -5</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -5</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1102"/>
         <source>Set velocity to -6</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -6</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1110"/>
         <source>Set velocity to -7</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -7</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1118"/>
         <source>Set velocity to -8</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -8</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1126"/>
         <source>Set velocity to -9</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -9</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/InputsOverlay.qml" line="1134"/>
         <source>Set velocity to -10</source>
         <comment>Hotkey that sets velocity to a fixed value.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la velocità a -10</translation>
     </message>
 </context>
 <context>
@@ -1078,13 +1084,13 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/MarkersDrawer.qml" line="98"/>
         <source>Delete marker</source>
         <comment>Marker list button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Elimina marcatore</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/MarkersDrawer.qml" line="107"/>
         <source>Edit marker</source>
         <comment>Marker list button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Modifica marcatore</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/MarkersDrawer.qml" line="143"/>
@@ -1102,7 +1108,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/MarkersDrawer.qml" line="159"/>
         <source>Keep list open</source>
         <comment>Marker list button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tieni aperto l'elenco</translation>
     </message>
 </context>
 <context>
@@ -1118,32 +1124,32 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="34"/>
         <source>Website</source>
-        <translation type="unfinished"></translation>
+        <translation>Sito web</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="42"/>
         <source>Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Documentazione</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="50"/>
         <source>Forum</source>
-        <translation type="unfinished"></translation>
+        <translation>Forum</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="58"/>
         <source>Feedback</source>
-        <translation type="unfinished"></translation>
+        <translation>Feedback</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="66"/>
         <source>Translations</source>
-        <translation type="unfinished"></translation>
+        <translation>Traduzioni</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/OnlineResourceButtons.qml" line="74"/>
         <source>Donate</source>
-        <translation type="unfinished"></translation>
+        <translation>Dona</translation>
     </message>
 </context>
 <context>
@@ -1168,12 +1174,12 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/kirigami_ui/PathsPage.qml" line="58"/>
         <source>External tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Strumenti esterni</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PathsPage.qml" line="64"/>
         <source>Allow sys:// markers to execute system commands as the teleprompter scrolls past them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Consenti ai marcatori sys:// di eseguire comandi di sistema quando il teleprompter ci passa sopra.</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PathsPage.qml" line="123"/>
@@ -1181,7 +1187,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PathsPage.qml" line="126"/>
         <source>Executable &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Eseguibile &lt;%1&gt;</translation>
     </message>
     <message>
         <source>Executable (%1)</source>
@@ -1369,28 +1375,28 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="368"/>
         <source>Connecting</source>
-        <translation type="unfinished"></translation>
+        <translation>Connessione in corso</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="370"/>
         <source>Connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Connesso</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="372"/>
         <source>Disconnecting</source>
-        <translation type="unfinished"></translation>
+        <translation>Disconnessione in corso</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="374"/>
         <location filename="../src/prompter/Prompter.qml" line="379"/>
         <source>Disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Disconnesso</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="376"/>
         <source>Connection Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore di connessione</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="1035"/>
@@ -1401,7 +1407,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="1125"/>
         <source>Rewind to start</source>
         <comment>End of prompt button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Torna all'inizio</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="1168"/>
@@ -1422,61 +1428,61 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="1228"/>
         <source>Stop at end</source>
         <comment>End of prompt button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Fermati alla fine</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="1257"/>
         <source>Return to edit mode at end</source>
         <comment>End of prompt button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Torna alla modifica alla fine</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="1287"/>
         <source>Loop at end</source>
         <comment>End of prompt button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ripeti dall'inizio alla fine</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="1346"/>
         <source>Loop delay</source>
         <comment>End of prompt button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pausa tra le ripetizioni</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2078"/>
         <source>Double click to reset displacement</source>
         <comment>Left handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per azzerare lo spostamento</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2078"/>
         <source>Drag to adjust width</source>
         <comment>Left handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Trascina per regolare la larghezza</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2078"/>
         <source>Double click to reset width adjustment</source>
         <comment>Left handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per azzerare la larghezza</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2117"/>
         <source>Drag to displace</source>
         <comment>Right handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Trascina per spostare</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2117"/>
         <source>Double click to reset width and displacement</source>
         <comment>Right handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per azzerare larghezza e spostamento</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2117"/>
         <source>Double click to reset displacement</source>
         <comment>Right handle button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Doppio clic per azzerare lo spostamento</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2300"/>
@@ -1518,14 +1524,14 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="2547"/>
         <source>Hypertext Markup Language &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hypertext Markup Language &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2494"/>
         <location filename="../src/prompter/Prompter.qml" line="2506"/>
         <source>Markdown &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Markdown &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2495"/>
@@ -1533,37 +1539,37 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="2548"/>
         <source>Plain Text &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Testo semplice &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2496"/>
         <source>OpenDocument Format Text Document &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Documento di testo OpenDocument &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2497"/>
         <source>AbiWord Document &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Documento AbiWord &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2498"/>
         <source>Microsoft Word document &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Documento Microsoft Word &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2499"/>
         <source>Apple Pages Document &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Documento Apple Pages &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2500"/>
         <source>Rich Text Format &lt;%1&gt;</source>
         <comment>Format name &lt;FORMAT_EXTENSION&gt;</comment>
-        <translation type="unfinished"></translation>
+        <translation>Rich Text Format &lt;%1&gt;</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2502"/>
@@ -1576,7 +1582,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="2634"/>
         <source>Add &quot;%1&quot; to dictionary</source>
         <comment>Editor context menu actions</comment>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi &quot;%1&quot; al dizionario</translation>
     </message>
     <message>
         <source>Hypertext Markup Language (%1)</source>
@@ -1663,7 +1669,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/Prompter.qml" line="2709"/>
         <source>Add to dictionary</source>
         <comment>Editor context menu actions</comment>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi al dizionario</translation>
     </message>
     <message>
         <location filename="../src/prompter/Prompter.qml" line="2717"/>
@@ -1883,13 +1889,13 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="124"/>
         <source>Initiate prompter</source>
-        <translation type="unfinished"></translation>
+        <translation>Avvia il teleprompter</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="248"/>
         <source>Height: %1 lines</source>
         <comment>Height of reading region relative to single line height. E.g. Height: 2.5</comment>
-        <translation type="unfinished"></translation>
+        <translation>Altezza: %1 righe</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="362"/>
@@ -1910,19 +1916,19 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="387"/>
         <source>Indicate time taken</source>
         <comment>Stopwatch button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il tempo trascorso</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="399"/>
         <source>Clock</source>
         <comment>Show Current Time</comment>
-        <translation type="unfinished"></translation>
+        <translation>Orologio</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="400"/>
         <source>Show current time</source>
         <comment>Clock button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra l'ora attuale</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="413"/>
@@ -1934,7 +1940,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="418"/>
         <source>Estimated Time to Arrival</source>
         <comment>ETA button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tempo stimato di arrivo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="423"/>
@@ -1964,13 +1970,13 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="452"/>
         <source>On start, auto-align text with reading region</source>
         <comment>Auto frame button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>All'avvio, allinea il testo alla zona di lettura</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="469"/>
         <source>Show countdown before prompting</source>
         <comment>Countdown button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il conto alla rovescia prima di iniziare</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="485"/>
@@ -1986,7 +1992,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="486"/>
         <source>Start countdown immediately</source>
         <comment>Auto start button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Avvia subito il conto alla rovescia</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="497"/>
@@ -1998,7 +2004,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="498"/>
         <source>Set countdown duration</source>
         <comment>Set duration button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta la durata del conto alla rovescia</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="515"/>
@@ -2010,7 +2016,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="516"/>
         <source>Flip settings and more</source>
         <comment>Orientation button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Specchio, rotazione e altro</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="533"/>
@@ -2076,25 +2082,25 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="672"/>
         <source>Spellcheck</source>
         <comment>Spell checking menu</comment>
-        <translation type="unfinished"></translation>
+        <translation>Controllo ortografico</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="675"/>
         <source>Spellcheck</source>
         <comment>Toggle spell checking on or off</comment>
-        <translation type="unfinished"></translation>
+        <translation>Controllo ortografico</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="684"/>
         <source>Set dictionaries</source>
         <comment>Open dictionary selection sheet</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta i dizionari</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="692"/>
         <source>Edit custom words</source>
         <comment>Open custom dictionary editor</comment>
-        <translation type="unfinished"></translation>
+        <translation>Modifica le parole personalizzate</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="702"/>
@@ -2106,7 +2112,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="703"/>
         <source>Configure prompting on multiple displays</source>
         <comment>Screens button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Configura il teleprompter su più schermi</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="737"/>
@@ -2148,7 +2154,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="753"/>
         <source>Display prompter copies onto displays</source>
         <comment>Enable projections button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra copie del teleprompter sugli schermi</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="765"/>
@@ -2160,7 +2166,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="766"/>
         <source>Scale to fit the screen</source>
         <comment>Scale button tooltip</comment>
-        <translation type="unfinished"></translation>
+        <translation>Adatta allo schermo</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="789"/>
@@ -2175,7 +2181,7 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="964"/>
         <source>Right click to hide velocity indicator</source>
-        <translation type="unfinished"></translation>
+        <translation>Clic destro per nascondere l'indicatore di velocità</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1215"/>
@@ -2210,18 +2216,18 @@ Aiutaci a tradurre QPrompt, visita:</translation>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1354"/>
         <source>Command to execute</source>
-        <translation type="unfinished"></translation>
+        <translation>Comando da eseguire</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1375"/>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1695"/>
         <source>OBS: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>OBS: %1</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1387"/>
         <source>System Commands: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di sistema: %1</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1388"/>
@@ -2295,78 +2301,78 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1631"/>
         <source>OBS Configuration</source>
         <comment>Name of section where OBS websockets connection is configured</comment>
-        <translation type="unfinished"></translation>
+        <translation>Configurazione di OBS</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1650"/>
         <source>Enabled:</source>
-        <translation type="unfinished"></translation>
+        <translation>Attivo:</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1680"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Password:</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1704"/>
         <source>System Commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Comandi di sistema</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1712"/>
         <source>Allow sys:// markers to execute system commands as the teleprompter scrolls past them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Consenti ai marcatori sys:// di eseguire comandi di sistema quando il teleprompter ci passa sopra.</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1752"/>
         <source>Set dictionaries</source>
         <comment>Dictionary selection sheet title</comment>
-        <translation type="unfinished"></translation>
+        <translation>Imposta i dizionari</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1793"/>
         <source>Filter dictionaries</source>
         <comment>Dictionary filter placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>Filtra i dizionari</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1819"/>
         <source>No dictionaries found on this system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun dizionario trovato su questo sistema.</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1820"/>
         <source>No dictionaries match the filter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessun dizionario corrisponde al filtro.</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1830"/>
         <source>Edit custom words</source>
         <comment>Custom dictionary editor title</comment>
-        <translation type="unfinished"></translation>
+        <translation>Modifica le parole personalizzate</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1892"/>
         <source>New word</source>
         <comment>Placeholder for adding a custom dictionary word</comment>
-        <translation type="unfinished"></translation>
+        <translation>Nuova parola</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1897"/>
         <source>Add</source>
         <comment>Add custom word button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1921"/>
         <source>No custom words yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ancora nessuna parola personalizzata.</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/PrompterPage.qml" line="1927"/>
         <source>Delete selected</source>
         <comment>Delete selected custom words</comment>
-        <translation type="unfinished"></translation>
+        <translation>Elimina la selezione</translation>
     </message>
 </context>
 <context>
@@ -2383,7 +2389,8 @@ Aiutaci a tradurre QPrompt, visita:</translation>
         <location filename="../src/prompter/ReadRegionOverlay.qml" line="196"/>
         <source>Click and drag reading region to move it.
 Double click or start prompting to fix in place.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fai clic e trascina la zona di lettura per spostarla.
+Doppio clic o avvia il teleprompter per fissarla.</translation>
     </message>
 </context>
 <context>
@@ -2392,7 +2399,7 @@ Double click or start prompting to fix in place.</source>
         <location filename="../src/kirigami_ui/RecentDocuments.qml" line="53"/>
         <source>Clear List</source>
         <comment>Main menu action. Clears the list of recently opened documents.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Svuota l'elenco</translation>
     </message>
 </context>
 <context>
@@ -2760,7 +2767,7 @@ Double click or start prompting to fix in place.</source>
         <location filename="../src/kirigami_ui/main.qml" line="894"/>
         <source>OBS Settings</source>
         <comment>Main menu and global menu actions. Opens dialog to configure OBS settings.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Impostazioni di OBS</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/main.qml" line="308"/>
@@ -2881,7 +2888,7 @@ Double click or start prompting to fix in place.</source>
         <location filename="../src/kirigami_ui/main.qml" line="411"/>
         <source>Disable bars overlay</source>
         <comment>Main menu actions. Disables bars surounding reading region.</comment>
-        <translation type="unfinished"></translation>
+        <translation>Disattiva le barre sovrapposte</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/main.qml" line="426"/>
@@ -2910,7 +2917,7 @@ Double click or start prompting to fix in place.</source>
         <location filename="../src/kirigami_ui/+windows/main.qml" line="432"/>
         <source>Show justify alignment button</source>
         <comment>Main menu actions. Show justify button on editor toolbar</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il pulsante di allineamento giustificato</translation>
     </message>
     <message>
         <location filename="../src/kirigami_ui/main.qml" line="466"/>

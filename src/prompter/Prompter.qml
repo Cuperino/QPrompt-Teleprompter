@@ -748,6 +748,17 @@ Flickable {
         }
     }
 
+    // Effetto karaoke: righe già lette grigie, riga attiva gialla, da leggere bianche (solo mentre scorre).
+    Binding {
+        target: document
+        property: "karaokeEnabled"
+        value: parseInt(prompter.state)===Prompter.States.Prompting
+    }
+    Binding {
+        target: document
+        property: "karaokePosition"
+        value: editor.positionAt(0, prompter.position + overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2 + 1)
+    }
     function setCursorAtCurrentPosition() {
         editor.cursorPosition = editor.positionAt(0, position + overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2 + 1)
     }
