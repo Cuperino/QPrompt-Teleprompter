@@ -19,6 +19,16 @@ Want the latest features? Get the latest development builds over at [Patreon](ht
 
 By becoming a [Patreon supporter](https://patreon.com/qpromptapp?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=creatorshare_fan&utm_content=join_link) you get to vote on polls that determine where development should focus.
 
+# About this fork (`it-leggibilita` branch)
+
+Experimental additions on top of QPrompt, proposed upstream in [#525](https://github.com/Cuperino/QPrompt-Teleprompter/issues/525), [#526](https://github.com/Cuperino/QPrompt-Teleprompter/issues/526) and draft PR [#527](https://github.com/Cuperino/QPrompt-Teleprompter/pull/527):
+
+- **Format for reading (¶ button, also applied on paste)**: one sentence per line, line break at every punctuation mark, at most 4 words per line, blank line between blocks.
+- **Karaoke highlighting**: active line yellow, already read grey, upcoming white.
+- **Voice follow (microphone button)**: offline speech recognition with [Vosk](https://alphacephei.com/vosk/). The microphone is used only while prompting. The text stays still and moves only when words are recognized; it stops when you stop talking, goes back if you reread a previous sentence, and the mouse wheel keeps scrolling freely. Build with `-DVOSK_DIR=<dir> -DVOSK_MODEL_PATH=<model>`; the model can be overridden at runtime with `QPROMPT_VOSK_MODEL`.
+- **Local control API** for scripts and AI assistants: HTTP on `127.0.0.1:8899` (`QPROMPT_API_PORT` to change it, `QPROMPT_API=0` to disable), authenticated by a token in `~/.config/qprompt/api-token`. Routes: `GET /status`, `POST /script`, `/start`, `/stop`, `/restart`, `/voice`, `/settings`. Requests coming from a browser (`Origin` header) are rejected.
+- Complete Italian translation and system-locale language selection.
+
 # Community Translations
 Help more users access QPrompt by contributing translations to your native language. Visit [l10n.cuperino.com](https://l10n.cuperino.com/projects/qprompt-app/qprompt) to select a section of the project, find your language, and contribute translations. File an issue at [feedback.qprompt.com](https://github.com/Cuperino/QPrompt/issues/new/choose) if you can't find your language on the page and would like to contribute translations.
 
