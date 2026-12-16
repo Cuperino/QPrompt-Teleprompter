@@ -90,6 +90,8 @@ class SpellHighlighter;
 #include <QFont>
 #include <QQuickTextDocument>
 #include <QSyntaxHighlighter>
+#include <QThread>
+#include "voicematch.h"
 #include <QTextCursor>
 #include <QTextDocument>
 
@@ -104,6 +106,8 @@ class DocumentHandler : public QObject
     Q_PROPERTY(int cursorPosition READ cursorPosition WRITE setCursorPosition NOTIFY cursorPositionChanged)
     Q_PROPERTY(bool karaokeEnabled READ karaokeEnabled WRITE setKaraokeEnabled NOTIFY karaokeEnabledChanged)
     Q_PROPERTY(int karaokePosition READ karaokePosition WRITE setKaraokePosition NOTIFY karaokePositionChanged)
+    Q_PROPERTY(bool voiceListening READ voiceListening WRITE setVoiceListening NOTIFY voiceListeningChanged)
+    Q_PROPERTY(int voicePosition READ voicePosition NOTIFY voicePositionChanged)
     Q_PROPERTY(int selectionStart READ selectionStart WRITE setSelectionStart NOTIFY selectionStartChanged)
     Q_PROPERTY(int selectionEnd READ selectionEnd WRITE setSelectionEnd NOTIFY selectionEndChanged)
 
@@ -233,6 +237,9 @@ public:
     void setKaraokeEnabled(bool enabled);
     int karaokePosition() const { return m_karaokePosition; }
     void setKaraokePosition(int position);
+    bool voiceListening() const { return m_voiceListening; }
+    void setVoiceListening(bool listening);
+    int voicePosition() const { return m_voicePosition; }
     Q_INVOKABLE QPoint replaceSelected(QString text);
     Q_INVOKABLE long replaceAll(const QString &searchedText, const QString &replacementText, bool regEx);
     Q_INVOKABLE QString selectedHtml() const;
@@ -294,6 +301,9 @@ Q_SIGNALS:
     void cursorPositionChanged();
     void karaokeEnabledChanged();
     void karaokePositionChanged();
+    void voiceListeningChanged();
+    void voicePositionChanged();
+    void voiceFailed(const QString &reason);
     void selectionStartChanged();
     void selectionEndChanged();
 
@@ -371,6 +381,14 @@ private:
     bool m_karaokeEnabled = false;
     int m_karaokePosition = 0;
     int m_karaokeBlock = -1;
+    // Scorrimento a voce: il microfono è acceso solo mentre il teleprompter è in marcia.
+    QThread m_voiceThread;
+    QObject *m_voice = nullptr;
+    VoiceMatch::Matcher m_voiceMatcher;
+    QList<int> m_voiceWordPositions;
+    bool m_voiceListening = false;
+    int m_voicePosition = 0;
+    void onVoiceHeard(const QString &text, bool isFinal);
     bool m_spellCheckEnabled = true;
 #endif
 

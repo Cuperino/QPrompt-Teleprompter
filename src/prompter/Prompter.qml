@@ -748,6 +748,42 @@ Flickable {
         }
     }
 
+    // Scorrimento a voce: il microfono si accende solo mentre il teleprompter è in marcia.
+    property bool voiceFollow: false
+    Binding {
+        target: document
+        property: "voiceListening"
+        value: prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting
+    }
+    // Con la voce attiva lo scorrimento a velocità fissa resta fermo: il testo segue solo ciò che dici.
+    Connections {
+        target: prompter
+        function on__iChanged() {
+            if (prompter.voiceFollow && prompter.__i !== 0 && parseInt(prompter.state)===Prompter.States.Prompting)
+                prompter.__i = 0
+        }
+    }
+    NumberAnimation {
+        id: voiceScroll
+        target: prompter
+        property: "position"
+        duration: 350
+        easing.type: Easing.OutQuad
+    }
+    Connections {
+        target: document
+        function onVoicePositionChanged() {
+            if (!prompter.voiceFollow)
+                return
+            const rect = editor.positionToRectangle(document.voicePosition)
+            voiceScroll.to = rect.y - (overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2) + 1
+            voiceScroll.restart()
+        }
+        function onVoiceFailed(reason) {
+            console.warn("Scorrimento a voce:", reason)
+            prompter.voiceFollow = false
+        }
+    }
     // Effetto karaoke: righe già lette grigie, riga attiva gialla, da leggere bianche (solo mentre scorre).
     Binding {
         target: document

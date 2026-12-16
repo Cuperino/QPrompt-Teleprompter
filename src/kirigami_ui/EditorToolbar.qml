@@ -340,6 +340,18 @@ ToolBar {
                 focusPolicy: Qt.TabFocus
                 onClicked: viewport.prompter.document.formatForReading()
             }
+            ToolButton {
+                ToolTip.text: qsTr("Follow my voice while prompting", "Editor toolbar button tooltip")
+                ToolTip.visible: hovered
+                ToolTip.delay: Kirigami.Units.toolTipDelay
+                text: "\uD83C\uDF99"
+                contentItem: Loader { sourceComponent: textComponent }
+                font.pointSize: 13
+                focusPolicy: Qt.TabFocus
+                checkable: true
+                checked: viewport.prompter.voiceFollow
+                onClicked: viewport.prompter.voiceFollow = checked
+            }
             ToolSeparator {
                 contentItem.visible: undoRedoRow.y === editRow.y
                 Material.theme: Material.Dark

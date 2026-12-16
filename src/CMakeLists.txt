@@ -92,6 +92,9 @@ if(HUNSPELL_ENABLED)
         spellhighlighter.h spellhighlighter.cpp
     )
 endif()
+if(VOSK_DIR)
+    list(APPEND qprompt_cpp voicematch.h voicefollower.h voicefollower.cpp)
+endif()
 if(IOS)
     list(APPEND qprompt_cpp shakedetector.h shakedetector.mm)
     list(APPEND qprompt_cpp iossavedialog.h iossavedialog.mm)
@@ -295,6 +298,11 @@ qt_add_qml_module(
 
 # Link the kcolorchooserqml module (defined in root CMakeLists.txt) to the main executable
 target_link_libraries(${PROJECT_NAME} PRIVATE kcolorchooserqmlplugin)
+if(VOSK_DIR)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE VOSK_ENABLED VOSK_MODEL_PATH="${VOSK_MODEL_PATH}")
+    target_include_directories(${PROJECT_NAME} PRIVATE "${VOSK_DIR}")
+    target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Multimedia "${VOSK_DIR}/lib/libvosk.so")
+endif()
 
 if (UNIX AND NOT APPLE)
     set(OUTPUT_NAME "qprompt")

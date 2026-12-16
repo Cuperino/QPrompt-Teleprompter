@@ -74,6 +74,9 @@
 #ifdef HUNSPELL_ENABLED
 #include "spellchecker.h"
 #include "spellhighlighter.h"
+#ifdef VOSK_ENABLED
+#include "voicefollower.h"
+#endif
 #endif
 
 #include <vector>
@@ -174,6 +177,10 @@ DocumentHandler::DocumentHandler(QObject *parent)
 
 DocumentHandler::~DocumentHandler()
 {
+    if (m_voiceThread.isRunning()) {
+        m_voiceThread.quit();
+        m_voiceThread.wait();
+    }
 #ifdef DBUS_ENABLED
     releaseSleepInhibition();
 #endif
@@ -1430,6 +1437,72 @@ void DocumentHandler::paste(bool withoutFormating = false)
         // setPixmap(qvariant_cast<QPixmap>(mimeData->imageData()));
     }
 }
+
+#ifdef VOSK_ENABLED
+namespace {
+QString voiceModelPath()
+{
+    const QString fromEnvironment = qEnvironmentVariable("QPROMPT_VOSK_MODEL");
+    return fromEnvironment.isEmpty() ? QStringLiteral(VOSK_MODEL_PATH) : fromEnvironment;
+}
+} // namespace
+
+void DocumentHandler::setVoiceListening(bool listening)
+{
+    if (m_voiceListening == listening)
+        return;
+    QTextDocument *doc = textDocument();
+    if (listening && !doc)
+        return;
+    if (listening) {
+        // Parole dello script con la loro posizione nel documento; si riparte dalla riga attiva.
+        const QString text = doc->toPlainText();
+        static const QRegularExpression word(QStringLiteral("[\\p{L}\\p{N}]+"));
+        QStringList words;
+        m_voiceWordPositions.clear();
+        auto it = word.globalMatch(text.toLower());
+        while (it.hasNext()) {
+            const QRegularExpressionMatch match = it.next();
+            words << match.captured();
+            m_voiceWordPositions << int(match.capturedStart());
+        }
+        int startIndex = 0;
+        while (startIndex < m_voiceWordPositions.size() && m_voiceWordPositions.at(startIndex) < m_karaokePosition)
+            ++startIndex;
+        m_voiceMatcher.setWords(words, startIndex);
+        if (!m_voice) {
+            auto *follower = new VoiceFollower(voiceModelPath());
+            follower->moveToThread(&m_voiceThread);
+            connect(&m_voiceThread, &QThread::finished, follower, &QObject::deleteLater);
+            connect(follower, &VoiceFollower::heard, this, &DocumentHandler::onVoiceHeard);
+            connect(follower, &VoiceFollower::failed, this, &DocumentHandler::voiceFailed);
+            m_voice = follower;
+            m_voiceThread.start();
+        }
+        QMetaObject::invokeMethod(m_voice, "start", Qt::QueuedConnection);
+    } else if (m_voice) {
+        QMetaObject::invokeMethod(m_voice, "stop", Qt::QueuedConnection);
+    }
+    m_voiceListening = listening;
+    Q_EMIT voiceListeningChanged();
+}
+
+void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
+{
+    Q_UNUSED(isFinal)
+    const int index = m_voiceMatcher.update(VoiceMatch::tokens(text));
+    if (index < 0 || index >= m_voiceWordPositions.size())
+        return;
+    m_voicePosition = m_voiceWordPositions.at(index);
+    Q_EMIT voicePositionChanged();
+}
+#else
+void DocumentHandler::setVoiceListening(bool)
+{
+    Q_EMIT voiceFailed(QStringLiteral("Scorrimento a voce non incluso in questa build"));
+}
+void DocumentHandler::onVoiceHeard(const QString &, bool) {}
+#endif
 
 void DocumentHandler::setKaraokeEnabled(bool enabled)
 {

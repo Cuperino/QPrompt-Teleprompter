@@ -1,0 +1,37 @@
+#pragma once
+// Ascolta il microfono predefinito e trascrive in tempo reale con Vosk (offline).
+// Vive in un thread suo: il riconoscimento non blocca l'interfaccia.
+#include <QObject>
+#include <QString>
+
+class QAudioSource;
+class QIODevice;
+struct VoskModel;
+struct VoskRecognizer;
+
+class VoiceFollower : public QObject
+{
+    Q_OBJECT
+public:
+    explicit VoiceFollower(const QString &modelPath, QObject *parent = nullptr);
+    ~VoiceFollower() override;
+
+public Q_SLOTS:
+    void start();
+    void stop();
+
+Q_SIGNALS:
+    // Testo riconosciuto: parziale mentre parli, definitivo a fine frase.
+    void heard(const QString &text, bool isFinal);
+    void failed(const QString &reason);
+
+private Q_SLOTS:
+    void onAudioReady();
+
+private:
+    QString m_modelPath;
+    VoskModel *m_model = nullptr;
+    VoskRecognizer *m_recognizer = nullptr;
+    QAudioSource *m_source = nullptr;
+    QIODevice *m_io = nullptr;
+};

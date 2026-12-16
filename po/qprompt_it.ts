@@ -457,6 +457,12 @@
         <extracomment>Editor toolbar button tooltip</extracomment>
         <translation>Formatta il testo per leggerlo meglio</translation>
     </message>
+    <message>
+        <location filename="../src/kirigami_ui/EditorToolbar.qml" line="345"/>
+        <source>Follow my voice while prompting</source>
+        <extracomment>Editor toolbar button tooltip</extracomment>
+        <translation>Segui la mia voce mentre scorre il testo</translation>
+    </message>
 </context>
 <context>
     <name>Find</name>

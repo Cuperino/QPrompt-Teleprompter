@@ -181,6 +181,13 @@ find_package(ECM ${ECM_MIN_VERSION} REQUIRED NO_MODULE)
 list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 find_package(QT NAMES Qt6)
 
+# Scorrimento a voce (opzionale): -DVOSK_DIR=<cartella con lib/libvosk.so e vosk_api.h> -DVOSK_MODEL_PATH=<modello Vosk>
+set(VOSK_DIR "" CACHE PATH "Cartella di Vosk (libvosk.so e vosk_api.h)")
+set(VOSK_MODEL_PATH "" CACHE PATH "Modello Vosk usato per lo scorrimento a voce")
+if(VOSK_DIR)
+    find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED NO_MODULE COMPONENTS Multimedia)
+endif()
+
 # Common dependencices
 find_package(Qt${QT_VERSION_MAJOR} ${QT_MIN_VERSION} REQUIRED NO_MODULE COMPONENTS
     Core
