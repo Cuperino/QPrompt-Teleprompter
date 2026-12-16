@@ -759,20 +759,46 @@ Flickable {
         id: voiceScroll
         target: prompter
         property: "position"
-        duration: 300
-        easing.type: Easing.OutCubic
+        duration: 150
+        easing.type: Easing.OutQuad
+    }
+    // Stima del ritmo di lettura (pixel al secondo) dal movimento delle parole riconosciute.
+    property real __voiceTargetY: 0
+    property real __voiceRate: 40
+    property double __voiceLastTime: 0
+    readonly property real __voiceLead: overlay.readRegionHeight * 0.25 // anticipo massimo sulle parole riconosciute (un quarto di riga)
+    function voiceTargetFor(pos) {
+        const rect = editor.positionToRectangle(pos)
+        return rect.y - (overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2) + 1
+    }
+    // Mentre parli il testo avanza piano; quando taci si ferma. Le parole riconosciute lo riallineano.
+    Timer {
+        interval: 16
+        repeat: true
+        running: prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting && document.voiceSpeaking
+        onTriggered: {
+            if (voiceScroll.running)
+                return
+            prompter.position = Math.max(prompter.position, Math.min(prompter.position + prompter.__voiceRate * interval / 1000, prompter.__voiceTargetY + prompter.__voiceLead))
+        }
     }
     Connections {
         target: document
         function onVoicePositionChanged() {
             if (!prompter.voiceFollow)
                 return
-            const rect = editor.positionToRectangle(document.voicePosition)
-            const target = rect.y - (overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2) + 1
-            // Si muove solo se cambia riga: niente riavvii dell'animazione a ogni parola.
-            if (Math.abs(target - voiceScroll.to) < 2 && voiceScroll.running)
-                return
-            if (!voiceScroll.running && Math.abs(target - prompter.position) < 2)
+            const target = prompter.voiceTargetFor(document.voicePosition)
+            const now = Date.now()
+            const step = target - prompter.__voiceTargetY
+            if (prompter.__voiceLastTime > 0 && step > 0 && step < prompter.__voiceLead * 5 && now - prompter.__voiceLastTime < 3000) {
+                const rate = (target - prompter.__voiceTargetY) / ((now - prompter.__voiceLastTime) / 1000)
+                prompter.__voiceRate = Math.max(15, Math.min(150, 0.7 * prompter.__voiceRate + 0.3 * rate))
+            }
+            prompter.__voiceTargetY = target
+            prompter.__voiceLastTime = now
+            // Riallinea solo se il testo è indietro di oltre mezza anticipazione, o troppo avanti (ripresa da una frase precedente).
+            const diff = target - prompter.position
+            if (diff <= prompter.__voiceLead && diff >= -(prompter.__voiceLead + 4))
                 return
             voiceScroll.to = target
             voiceScroll.restart()
@@ -791,7 +817,8 @@ Flickable {
     Binding {
         target: document
         property: "karaokePosition"
-        value: editor.positionAt(0, prompter.position + overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2 + 1)
+        // Con la voce attiva la riga gialla è quella dell'ultima parola riconosciuta.
+        value: (prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting && document.voiceListening) ? document.voicePosition : editor.positionAt(0, prompter.position + overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2 + 1)
     }
     function setCursorAtCurrentPosition() {
         editor.cursorPosition = editor.positionAt(0, position + overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2 + 1)

@@ -108,6 +108,7 @@ class DocumentHandler : public QObject
     Q_PROPERTY(int karaokePosition READ karaokePosition WRITE setKaraokePosition NOTIFY karaokePositionChanged)
     Q_PROPERTY(bool voiceListening READ voiceListening WRITE setVoiceListening NOTIFY voiceListeningChanged)
     Q_PROPERTY(int voicePosition READ voicePosition NOTIFY voicePositionChanged)
+    Q_PROPERTY(bool voiceSpeaking READ voiceSpeaking NOTIFY voiceSpeakingChanged)
     Q_PROPERTY(int selectionStart READ selectionStart WRITE setSelectionStart NOTIFY selectionStartChanged)
     Q_PROPERTY(int selectionEnd READ selectionEnd WRITE setSelectionEnd NOTIFY selectionEndChanged)
 
@@ -240,6 +241,7 @@ public:
     bool voiceListening() const { return m_voiceListening; }
     void setVoiceListening(bool listening);
     int voicePosition() const { return m_voicePosition; }
+    bool voiceSpeaking() const { return m_voiceSpeaking; }
     Q_INVOKABLE QPoint replaceSelected(QString text);
     Q_INVOKABLE long replaceAll(const QString &searchedText, const QString &replacementText, bool regEx);
     Q_INVOKABLE QString selectedHtml() const;
@@ -303,6 +305,7 @@ Q_SIGNALS:
     void karaokePositionChanged();
     void voiceListeningChanged();
     void voicePositionChanged();
+    void voiceSpeakingChanged();
     void voiceFailed(const QString &reason);
     void selectionStartChanged();
     void selectionEndChanged();
@@ -388,6 +391,7 @@ private:
     QList<int> m_voiceWordPositions;
     bool m_voiceListening = false;
     int m_voicePosition = 0;
+    bool m_voiceSpeaking = false;
     void onVoiceHeard(const QString &text, bool isFinal);
     bool m_spellCheckEnabled = true;
 #endif

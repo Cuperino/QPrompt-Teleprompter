@@ -5,11 +5,15 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMediaDevices>
+#include <cmath>
 #include <vosk_api.h>
 
 namespace {
 constexpr int SAMPLE_RATE_HZ = 16000;
 constexpr int VOSK_LOG_LEVEL_QUIET = -1;
+constexpr int AUDIO_BUFFER_BYTES = 3200;     // 100 ms a 16 kHz mono 16 bit: risposta più rapida
+constexpr int VOICE_RMS_THRESHOLD = 700;     // sopra questo livello (su 32767) sto parlando
+constexpr int SILENCE_HOLD_MS = 600;         // silenzio da attendere prima di fermare lo scorrimento
 } // namespace
 
 VoiceFollower::VoiceFollower(const QString &modelPath, QObject *parent)
@@ -52,6 +56,9 @@ void VoiceFollower::start()
     }
     m_recognizer = vosk_recognizer_new(m_model, float(SAMPLE_RATE_HZ));
     m_source = new QAudioSource(device, format, this);
+    m_source->setBufferSize(AUDIO_BUFFER_BYTES);
+    m_sinceVoice.invalidate();
+    m_speaking = false;
     m_io = m_source->start(); // il dispositivo di sistema è condiviso (PipeWire): OBS può usarlo insieme
     connect(m_io, &QIODevice::readyRead, this, &VoiceFollower::onAudioReady);
 }
@@ -68,6 +75,10 @@ void VoiceFollower::stop()
         vosk_recognizer_free(m_recognizer);
         m_recognizer = nullptr;
     }
+    if (m_speaking) {
+        m_speaking = false;
+        Q_EMIT speakingChanged(false);
+    }
 }
 
 void VoiceFollower::onAudioReady()
@@ -77,6 +88,20 @@ void VoiceFollower::onAudioReady()
     const QByteArray data = m_io->readAll();
     if (data.isEmpty())
         return;
+    // Livello del segnale (RMS) per sapere se stai parlando.
+    const auto *samples = reinterpret_cast<const qint16 *>(data.constData());
+    const int count = int(data.size() / 2);
+    double sum = 0;
+    for (int i = 0; i < count; ++i)
+        sum += double(samples[i]) * double(samples[i]);
+    const double rms = count ? std::sqrt(sum / count) : 0.0;
+    if (rms > VOICE_RMS_THRESHOLD)
+        m_sinceVoice.restart();
+    const bool nowSpeaking = m_sinceVoice.isValid() && m_sinceVoice.elapsed() < SILENCE_HOLD_MS;
+    if (nowSpeaking != m_speaking) {
+        m_speaking = nowSpeaking;
+        Q_EMIT speakingChanged(m_speaking);
+    }
     const bool sentenceEnded = vosk_recognizer_accept_waveform(m_recognizer, data.constData(), int(data.size())) != 0;
     const QByteArray json = QByteArray(sentenceEnded ? vosk_recognizer_result(m_recognizer) : vosk_recognizer_partial_result(m_recognizer));
     const QJsonObject object = QJsonDocument::fromJson(json).object();

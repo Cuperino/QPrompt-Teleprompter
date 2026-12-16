@@ -1476,6 +1476,10 @@ void DocumentHandler::setVoiceListening(bool listening)
             connect(&m_voiceThread, &QThread::finished, follower, &QObject::deleteLater);
             connect(follower, &VoiceFollower::heard, this, &DocumentHandler::onVoiceHeard);
             connect(follower, &VoiceFollower::failed, this, &DocumentHandler::voiceFailed);
+            connect(follower, &VoiceFollower::speakingChanged, this, [this](bool speaking) {
+                m_voiceSpeaking = speaking;
+                Q_EMIT voiceSpeakingChanged();
+            });
             m_voice = follower;
             m_voiceThread.start();
         }
