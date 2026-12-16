@@ -755,20 +755,12 @@ Flickable {
         property: "voiceListening"
         value: prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting
     }
-    // Con la voce attiva lo scorrimento a velocità fissa resta fermo: il testo segue solo ciò che dici.
-    Connections {
-        target: prompter
-        function on__iChanged() {
-            if (prompter.voiceFollow && prompter.__i !== 0 && parseInt(prompter.state)===Prompter.States.Prompting)
-                prompter.__i = 0
-        }
-    }
     NumberAnimation {
         id: voiceScroll
         target: prompter
         property: "position"
-        duration: 350
-        easing.type: Easing.OutQuad
+        duration: 300
+        easing.type: Easing.OutCubic
     }
     Connections {
         target: document
@@ -776,7 +768,13 @@ Flickable {
             if (!prompter.voiceFollow)
                 return
             const rect = editor.positionToRectangle(document.voicePosition)
-            voiceScroll.to = rect.y - (overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2) + 1
+            const target = rect.y - (overlay.__readRegionPlacement*(overlay.height-overlay.readRegionHeight)+overlay.readRegionHeight/2) + 1
+            // Si muove solo se cambia riga: niente riavvii dell'animazione a ogni parola.
+            if (Math.abs(target - voiceScroll.to) < 2 && voiceScroll.running)
+                return
+            if (!voiceScroll.running && Math.abs(target - prompter.position) < 2)
+                return
+            voiceScroll.to = target
             voiceScroll.restart()
         }
         function onVoiceFailed(reason) {
@@ -3225,7 +3223,7 @@ Flickable {
             PropertyChanges {
                 target: prompter
                 z: 1
-                __i: __iDefault
+                __i: prompter.voiceFollow ? 0 : __iDefault
                 __iBackup: 0
                 position: prompter.__destination
                 focus: true

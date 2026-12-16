@@ -8,9 +8,14 @@
 
 namespace VoiceMatch {
 
-constexpr int LOOKBACK_WORDS = 2;   // tolleranza per parole ripetute o riascoltate
-constexpr int LOOKAHEAD_WORDS = 25; // quante parole avanti cerco se salti un pezzo
-constexpr int MAX_TAIL_WORDS = 3;   // quante delle ultime parole sentite uso per cercare
+constexpr int LOOKBACK_WORDS = 60;  // quante parole indietro cerco se rileggi una frase precedente
+constexpr int LOOKAHEAD_WORDS = 40; // quante parole avanti cerco se salti un pezzo
+constexpr int MAX_TAIL_WORDS = 4;   // quante delle ultime parole sentite uso per cercare
+constexpr int NEAR_FORWARD_WORDS = 3;   // entro questa distanza avanti basta una parola
+constexpr int MID_FORWARD_WORDS = 12;   // entro questa distanza avanti bastano due parole
+constexpr int MID_BACKWARD_WORDS = 8;   // idem all'indietro
+constexpr int FAR_BACKWARD_WORDS = 25;  // rilettura di una frase precedente: bastano 3 parole di fila, con conferma
+constexpr int PENDING_TOLERANCE_WORDS = 2;
 
 // Parole = sequenze di lettere e cifre; apostrofi e punteggiatura separano, uguale per script e voce.
 inline QStringList tokens(const QString &text)
@@ -30,23 +35,44 @@ public:
     {
         m_words = words;
         m_next = qBound(0, startIndex, int(words.size()));
+        m_pending = -1;
+        m_lastHeard.clear();
     }
     int nextIndex() const { return m_next; }
 
-    // Aggiorna con le parole appena sentite. Ritorna l'indice dell'ultima parola riconosciuta, oppure -1.
-    int update(const QStringList &heard)
+    // Parole minime da riconoscere di fila per accettare uno spostamento di `delta` parole (positivo = avanti).
+    static int wordsNeeded(int delta)
+    {
+        if (delta >= 0 && delta <= NEAR_FORWARD_WORDS)
+            return 1;
+        if ((delta > NEAR_FORWARD_WORDS && delta <= MID_FORWARD_WORDS) || (delta < 0 && delta >= -MID_BACKWARD_WORDS))
+            return 2;
+        if (delta < -MID_BACKWARD_WORDS && delta >= -FAR_BACKWARD_WORDS)
+            return 3;
+        return MAX_TAIL_WORDS; // salti lontani: servono 4 parole di fila
+    }
+
+    // Aggiorna con le parole appena sentite. Ritorna l'indice dell'ultima parola riconosciuta se la posizione è cambiata, altrimenti -1.
+    // Si muove sia avanti sia indietro (se rileggi una frase). I salti lontani vanno confermati da due aggiornamenti.
+    int update(const QStringList &heard, bool isFinal = false)
     {
         if (heard.isEmpty() || m_words.isEmpty())
             return -1;
+        // Vosk ripete lo stesso testo parziale più volte: una ripetizione non è una conferma.
+        const QString joined = heard.join(QLatin1Char(' '));
+        if (joined == m_lastHeard && !isFinal)
+            return -1;
+        m_lastHeard = joined;
         const int tailMax = qMin(int(heard.size()), MAX_TAIL_WORDS);
+        const int total = int(m_words.size());
         const int from = qMax(0, m_next - LOOKBACK_WORDS);
-        const int to = qMin(int(m_words.size()), m_next + LOOKAHEAD_WORDS);
+        const int to = qMin(total, m_next + LOOKAHEAD_WORDS);
         for (int k = tailMax; k >= 1; --k) {
-            // Una sola parola sentita basta solo se è vicina; sequenze più lunghe valgono anche più lontano.
-            const int reach = (k == 1) ? qMin(to, m_next + 4) : to;
             int best = -1;
             int bestDistance = INT_MAX;
-            for (int j = from + k - 1; j < reach; ++j) {
+            for (int j = from + k - 1; j < to; ++j) {
+                if (wordsNeeded(j + 1 - m_next) > k)
+                    continue;
                 bool ok = true;
                 for (int t = 0; t < k && ok; ++t)
                     ok = m_words.at(j - t) == heard.at(heard.size() - 1 - t);
@@ -58,12 +84,24 @@ public:
                     bestDistance = distance;
                 }
             }
-            if (best >= 0 && best + 1 > m_next) { // solo in avanti
-                m_next = best + 1;
-                return best;
+            if (best < 0)
+                continue;
+            if (best + 1 == m_next)
+                return -1; // già qui
+            const int delta = best + 1 - m_next;
+            const bool far = delta > MID_FORWARD_WORDS || delta < -MID_BACKWARD_WORDS;
+            // Conferma = stesso punto visto con un testo diverso, oppure col risultato definitivo di Vosk.
+            const bool confirmed = m_pending >= 0 && qAbs(best - m_pending) <= PENDING_TOLERANCE_WORDS && (isFinal || joined != m_pendingHeard);
+            if (far && !confirmed) {
+                if (m_pending < 0 || qAbs(best - m_pending) > PENDING_TOLERANCE_WORDS) {
+                    m_pending = best; // primo avvistamento: aspetto la conferma
+                    m_pendingHeard = joined;
+                }
+                return -1;
             }
-            if (best >= 0)
-                return -1; // già riconosciuto: nessun movimento
+            m_pending = -1;
+            m_next = best + 1;
+            return best;
         }
         return -1;
     }
@@ -71,6 +109,9 @@ public:
 private:
     QStringList m_words;
     int m_next = 0;
+    int m_pending = -1;
+    QString m_lastHeard;
+    QString m_pendingHeard;
 };
 
 } // namespace VoiceMatch

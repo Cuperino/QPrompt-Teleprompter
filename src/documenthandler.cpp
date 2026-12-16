@@ -1489,8 +1489,10 @@ void DocumentHandler::setVoiceListening(bool listening)
 
 void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
 {
-    Q_UNUSED(isFinal)
-    const int index = m_voiceMatcher.update(VoiceMatch::tokens(text));
+    const int index = m_voiceMatcher.update(VoiceMatch::tokens(text), isFinal);
+    static const bool debug = qEnvironmentVariableIsSet("QPROMPT_VOICE_DEBUG");
+    if (debug)
+        qWarning().noquote() << "VOCE" << (isFinal ? "F" : "p") << text << "-> parola" << index << "prossima" << m_voiceMatcher.nextIndex();
     if (index < 0 || index >= m_voiceWordPositions.size())
         return;
     m_voicePosition = m_voiceWordPositions.at(index);
