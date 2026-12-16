@@ -76,6 +76,8 @@
 #include "spellhighlighter.h"
 #ifdef VOSK_ENABLED
 #include "voicefollower.h"
+#include <QAudioDevice>
+#include <QMediaDevices>
 #endif
 #endif
 
@@ -1464,6 +1466,41 @@ void DocumentHandler::ensureVoiceFollower()
     });
     m_voice = follower;
     m_voiceThread.start();
+    m_voiceInputId = QSettings().value(QStringLiteral("voice/inputId")).toString();
+    QMetaObject::invokeMethod(follower, "setDevice", Qt::QueuedConnection, Q_ARG(QByteArray, QByteArray::fromHex(m_voiceInputId.toLatin1())));
+}
+
+QVariantList DocumentHandler::voiceInputs() const
+{
+    QVariantList list;
+    QVariantMap systemDefault;
+    systemDefault[QStringLiteral("id")] = QString();
+    systemDefault[QStringLiteral("name")] = tr("System default");
+    list << systemDefault;
+    for (const QAudioDevice &device : QMediaDevices::audioInputs()) {
+        QVariantMap entry;
+        entry[QStringLiteral("id")] = QString::fromLatin1(device.id().toHex());
+        entry[QStringLiteral("name")] = device.description();
+        list << entry;
+    }
+    return list;
+}
+
+void DocumentHandler::setVoiceInputId(const QString &id)
+{
+    if (m_voiceInputId == id)
+        return;
+    m_voiceInputId = id;
+    QSettings().setValue(QStringLiteral("voice/inputId"), id);
+    if (m_voice) {
+        QMetaObject::invokeMethod(m_voice, "setDevice", Qt::QueuedConnection, Q_ARG(QByteArray, QByteArray::fromHex(id.toLatin1())));
+        if (m_voiceListening) {
+            // Cambia microfono al volo: riparte l'ascolto sulla nuova sorgente.
+            QMetaObject::invokeMethod(m_voice, "stop", Qt::QueuedConnection);
+            QMetaObject::invokeMethod(m_voice, "start", Qt::QueuedConnection);
+        }
+    }
+    Q_EMIT voiceInputIdChanged();
 }
 
 void DocumentHandler::preloadVoice()
@@ -1560,6 +1597,8 @@ void DocumentHandler::setVoiceListening(bool)
     Q_EMIT voiceFailed(QStringLiteral("Scorrimento a voce non incluso in questa build"));
 }
 void DocumentHandler::preloadVoice() {}
+QVariantList DocumentHandler::voiceInputs() const { return {}; }
+void DocumentHandler::setVoiceInputId(const QString &) {}
 void DocumentHandler::onVoiceHeard(const QString &, bool) {}
 #endif
 

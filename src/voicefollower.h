@@ -1,6 +1,7 @@
 #pragma once
 // Ascolta il microfono predefinito e trascrive in tempo reale con Vosk (offline).
 // Vive in un thread suo: il riconoscimento non blocca l'interfaccia.
+#include <QByteArray>
 #include <QObject>
 #include <QElapsedTimer>
 #include <QString>
@@ -21,6 +22,7 @@ public Q_SLOTS:
     void preload(); // carica il modello in anticipo (richiede alcuni secondi)
     void start();
     void stop();
+    void setDevice(const QByteArray &id); // microfono scelto; vuoto = predefinito di sistema
 
 Q_SIGNALS:
     // Testo riconosciuto: parziale mentre parli, definitivo a fine frase.
@@ -34,6 +36,7 @@ private Q_SLOTS:
 
 private:
     QString m_modelPath;
+    QByteArray m_deviceId;
     VoskModel *m_model = nullptr;
     VoskRecognizer *m_recognizer = nullptr;
     QAudioSource *m_source = nullptr;

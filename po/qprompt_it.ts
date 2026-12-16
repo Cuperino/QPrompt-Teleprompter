@@ -4,6 +4,11 @@
 <context>
     <name>DocumentHandler</name>
     <message>
+        <location filename="../src/documenthandler.cpp" line="1476"/>
+        <source>System default</source>
+        <translation>Predefinito di sistema</translation>
+    </message>
+    <message>
         <location filename="../src/documenthandler.cpp" line="759"/>
         <source>%1…</source>
         <translation>%1…</translation>
@@ -462,6 +467,12 @@
         <source>Follow my voice while prompting</source>
         <extracomment>Editor toolbar button tooltip</extracomment>
         <translation>Segui la mia voce mentre scorre il testo</translation>
+    </message>
+    <message>
+        <location filename="../src/kirigami_ui/EditorToolbar.qml" line="360"/>
+        <source>Choose microphone</source>
+        <extracomment>Editor toolbar button tooltip</extracomment>
+        <translation>Scegli il microfono</translation>
     </message>
 </context>
 <context>

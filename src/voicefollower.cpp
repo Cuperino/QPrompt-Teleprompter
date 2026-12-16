@@ -46,7 +46,15 @@ void VoiceFollower::start()
     preload();
     if (!m_model)
         return;
-    const QAudioDevice device = QMediaDevices::defaultAudioInput();
+    QAudioDevice device = QMediaDevices::defaultAudioInput();
+    if (!m_deviceId.isEmpty()) {
+        for (const QAudioDevice &candidate : QMediaDevices::audioInputs()) {
+            if (candidate.id() == m_deviceId) {
+                device = candidate;
+                break;
+            }
+        }
+    }
     if (device.isNull()) {
         Q_EMIT failed(QStringLiteral("Nessun microfono disponibile"));
         return;
@@ -66,6 +74,11 @@ void VoiceFollower::start()
     m_speaking = false;
     m_io = m_source->start(); // il dispositivo di sistema è condiviso (PipeWire): OBS può usarlo insieme
     connect(m_io, &QIODevice::readyRead, this, &VoiceFollower::onAudioReady);
+}
+
+void VoiceFollower::setDevice(const QByteArray &id)
+{
+    m_deviceId = id;
 }
 
 void VoiceFollower::stop()

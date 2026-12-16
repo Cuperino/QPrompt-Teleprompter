@@ -352,6 +352,38 @@ ToolBar {
                 checked: viewport.prompter.voiceFollow
                 onClicked: viewport.prompter.voiceFollow = checked
             }
+            ToolButton {
+                id: voiceInputButton
+                ToolTip.text: qsTr("Choose microphone", "Editor toolbar button tooltip")
+                ToolTip.visible: hovered && !voiceInputMenu.visible
+                ToolTip.delay: Kirigami.Units.toolTipDelay
+                text: "\u25BE"
+                contentItem: Loader { sourceComponent: textComponent }
+                font.pointSize: 13
+                focusPolicy: Qt.TabFocus
+                onClicked: {
+                    voiceInputModel.inputs = viewport.prompter.document.voiceInputs()
+                    voiceInputMenu.popup(voiceInputButton, 0, voiceInputButton.height)
+                }
+                QtObject {
+                    id: voiceInputModel
+                    property var inputs: []
+                }
+                Menu {
+                    id: voiceInputMenu
+                    width: Kirigami.Units.gridUnit * 22
+                    Repeater {
+                        model: voiceInputModel.inputs
+                        MenuItem {
+                            required property var modelData
+                            text: modelData.name
+                            checkable: true
+                            checked: viewport.prompter.document.voiceInputId === modelData.id
+                            onTriggered: viewport.prompter.document.voiceInputId = modelData.id
+                        }
+                    }
+                }
+            }
             ToolSeparator {
                 contentItem.visible: undoRedoRow.y === editRow.y
                 Material.theme: Material.Dark

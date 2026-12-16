@@ -109,6 +109,7 @@ class DocumentHandler : public QObject
     Q_PROPERTY(bool voiceListening READ voiceListening WRITE setVoiceListening NOTIFY voiceListeningChanged)
     Q_PROPERTY(int voicePosition READ voicePosition NOTIFY voicePositionChanged)
     Q_PROPERTY(bool voiceSpeaking READ voiceSpeaking NOTIFY voiceSpeakingChanged)
+    Q_PROPERTY(QString voiceInputId READ voiceInputId WRITE setVoiceInputId NOTIFY voiceInputIdChanged)
     Q_PROPERTY(int selectionStart READ selectionStart WRITE setSelectionStart NOTIFY selectionStartChanged)
     Q_PROPERTY(int selectionEnd READ selectionEnd WRITE setSelectionEnd NOTIFY selectionEndChanged)
 
@@ -243,6 +244,10 @@ public:
     int karaokePosition() const { return m_karaokePosition; }
     void setKaraokePosition(int position);
     Q_INVOKABLE void preloadVoice();
+    // Microfoni disponibili: lista di {id, name}; id vuoto = predefinito di sistema.
+    Q_INVOKABLE QVariantList voiceInputs() const;
+    QString voiceInputId() const { return m_voiceInputId; }
+    void setVoiceInputId(const QString &id);
     bool voiceListening() const { return m_voiceListening; }
     void setVoiceListening(bool listening);
     int voicePosition() const { return m_voicePosition; }
@@ -311,6 +316,7 @@ Q_SIGNALS:
     void voiceListeningChanged();
     void voicePositionChanged();
     void voiceSpeakingChanged();
+    void voiceInputIdChanged();
     void voiceFailed(const QString &reason);
     void selectionStartChanged();
     void selectionEndChanged();
@@ -396,6 +402,7 @@ private:
     QList<int> m_voiceWordPositions;
     QList<int> m_voiceWordBlocks; // numero di riga (blocco) di ogni parola dello script
     bool m_voiceListening = false;
+    QString m_voiceInputId; // id del microfono scelto (esadecimale), vuoto = predefinito
     int m_voicePosition = 0;
     bool m_voiceSpeaking = false;
     int m_voiceLastIndex = -1; // ultima parola dello script riconosciuta
