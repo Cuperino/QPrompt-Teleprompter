@@ -765,6 +765,7 @@ Flickable {
     // Stima del ritmo di lettura (pixel al secondo) dal movimento delle parole riconosciute.
     property real __voiceTargetY: 0
     property real __voiceRate: 40
+    property double voiceManualUntil: 0 // fino a quando la voce non sposta il testo dopo uno scroll manuale
     property double __voiceLastTime: 0
     readonly property real __voiceLead: overlay.readRegionHeight * 0.25 // anticipo massimo sulle parole riconosciute (un quarto di riga)
     function voiceTargetFor(pos) {
@@ -777,7 +778,7 @@ Flickable {
         repeat: true
         running: prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting && document.voiceSpeaking
         onTriggered: {
-            if (voiceScroll.running)
+            if (voiceScroll.running || Date.now() < prompter.voiceManualUntil || prompter.position < prompter.__voiceTargetY - prompter.__voiceLead * 4)
                 return
             prompter.position = Math.max(prompter.position, Math.min(prompter.position + prompter.__voiceRate * interval / 1000, prompter.__voiceTargetY + prompter.__voiceLead))
         }
@@ -796,6 +797,8 @@ Flickable {
             }
             prompter.__voiceTargetY = target
             prompter.__voiceLastTime = now
+            if (Date.now() < prompter.voiceManualUntil)
+                return // sto scorrendo a mano: non spostare il testo
             // Riallinea solo se il testo è indietro di oltre mezza anticipazione, o troppo avanti (ripresa da una frase precedente).
             const diff = target - prompter.position
             if (diff <= prompter.__voiceLead && diff >= -(prompter.__voiceLead + 4))

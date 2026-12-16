@@ -259,9 +259,10 @@ Item {
             scroll(wheel);
         }
         function scroll(wheel: var): void {
-            if (prompter.__noScroll && parseInt(prompter.state)===Prompter.States.Prompting)
+            // Con il segui-voce attivo la rotellina scorre sempre il testo (su e giù) per poter rileggere.
+            if (prompter.__noScroll && !prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting)
                 return;
-            else if (parseInt(prompter.state)===Prompter.States.Prompting && (prompter.__scrollAsDial && !(wheel.modifiers & Qt.ControlModifier || wheel.modifiers & Qt.MetaModifier) || !prompter.__scrollAsDial && (wheel.modifiers & Qt.ControlModifier || wheel.modifiers & Qt.MetaModifier))) {
+            else if (!prompter.voiceFollow && parseInt(prompter.state)===Prompter.States.Prompting && (prompter.__scrollAsDial && !(wheel.modifiers & Qt.ControlModifier || wheel.modifiers & Qt.MetaModifier) || !prompter.__scrollAsDial && (wheel.modifiers & Qt.ControlModifier || wheel.modifiers & Qt.MetaModifier))) {
                 if (!(prompter.throttleWheel && throttledIteration)) {
                     if (wheel.angleDelta.y > 0) {
                         if (prompter.__invertScrollDirection)
@@ -285,6 +286,8 @@ Item {
             }
             else {
                 // Regular scroll
+                if (prompter.voiceFollow)
+                    prompter.voiceManualUntil = Date.now() + 2500; // la voce non riporta il testo indietro subito
                 const delta = (prompter.__invertScrollDirection?-1:1)*wheel.angleDelta.y/2;
                 var i=prompter.__i;
                 prompter.__i=0;
