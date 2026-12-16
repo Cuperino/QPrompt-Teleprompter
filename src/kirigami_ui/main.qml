@@ -33,6 +33,80 @@ import com.cuperino.qprompt 1.0
 
 Kirigami.ApplicationWindow {
     id: root
+
+    // API locale di QPrompt (apiserver.cpp): comandi ricevuti dall'esterno e stato pubblicato.
+    Connections {
+        target: typeof qpromptApi !== "undefined" ? qpromptApi : null
+        function onCommand(name, args) {
+            const page = root.pageStack.currentItem
+            if (!page || !page.prompter)
+                return
+            const prompter = page.prompter
+            const editing = () => parseInt(prompter.state) === Prompter.States.Editing
+            switch (name) {
+            case "script":
+                // Il testo si cambia solo in modalità modifica.
+                for (let i = 0; i < 4 && !editing(); i++)
+                    prompter.toggle()
+                page.document.setScriptText(args.text, args.append, args.format)
+                break
+            case "start":
+                for (let i = 0; i < 4 && parseInt(prompter.state) !== Prompter.States.Prompting; i++)
+                    prompter.toggle()
+                break
+            case "stop":
+                for (let i = 0; i < 4 && !editing(); i++)
+                    prompter.toggle()
+                break
+            case "restart":
+                prompter.goTo(0)
+                break
+            case "voice":
+                prompter.voiceFollow = args.enabled
+                break
+            case "settings":
+                if (args.fontSize !== undefined)
+                    page.footer.fontSizeSlider.value = Math.max(page.footer.fontSizeSlider.from, Math.min(page.footer.fontSizeSlider.to, args.fontSize))
+                if (args.opacity !== undefined)
+                    root.__opacity = Math.max(0, Math.min(100, args.opacity)) / 100
+                // Con il segui-voce la velocità fissa resta spenta.
+                if (args.velocity !== undefined && !prompter.voiceFollow) {
+                    prompter.__i = Math.round(Math.max(-20, Math.min(20, args.velocity)))
+                    prompter.__play = true
+                    prompter.position = prompter.__destination
+                }
+                break
+            }
+        }
+    }
+    Timer {
+        interval: 400
+        repeat: true
+        running: typeof qpromptApi !== "undefined"
+        onTriggered: {
+            const page = root.pageStack.currentItem
+            if (!page || !page.prompter)
+                return
+            const prompter = page.prompter
+            const document = page.document
+            const states = ["editing", "standby", "countdown", "prompting"]
+            const line = parseInt(prompter.state) === Prompter.States.Prompting && prompter.voiceFollow ? document.voicePosition : document.karaokePosition
+            qpromptApi.setStatus({
+                state: states[parseInt(prompter.state)],
+                voiceFollow: prompter.voiceFollow,
+                voiceListening: document.voiceListening,
+                voiceSpeaking: document.voiceSpeaking,
+                currentLine: document.lineAt(line),
+                lastHeard: document.lastVoiceText(),
+                position: Math.round(prompter.position),
+                velocity: prompter.__i,
+                fontSize: page.footer.fontSizeSlider.value,
+                opacity: Math.round(root.__opacity * 100),
+                textLength: page.editor.length,
+                apiVersion: 1
+            })
+        }
+    }
     property bool __fullScreen: false
     on__FullScreenChanged: {
         if (Qt.platform.os === "wasm")

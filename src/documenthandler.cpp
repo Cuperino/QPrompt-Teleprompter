@@ -1528,6 +1528,8 @@ void DocumentHandler::advanceVoiceLineIfDone()
 
 void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
 {
+    if (!text.isEmpty())
+        m_voiceLastText = text;
     const int index = m_voiceMatcher.update(VoiceMatch::tokens(text), isFinal);
     static const bool debug = qEnvironmentVariableIsSet("QPROMPT_VOICE_DEBUG");
     if (debug)
@@ -1673,6 +1675,32 @@ void DocumentHandler::formatRangeForReading(int start, int end)
     blockFormat.setBottomMargin(READING_BLOCK_MARGIN_PX);
     fmt.mergeBlockFormat(blockFormat);
     cursor.endEditBlock();
+}
+
+void DocumentHandler::setScriptText(const QString &text, bool append, bool format)
+{
+    QTextDocument *doc = textDocument();
+    if (!doc)
+        return;
+    QTextCursor cursor(doc);
+    cursor.joinPreviousEditBlock();
+    if (!append)
+        cursor.select(QTextCursor::Document);
+    else
+        cursor.movePosition(QTextCursor::End);
+    const int start = append ? cursor.position() : 0;
+    cursor.insertText(append && start > 0 ? QStringLiteral("\n\n") + text : text);
+    cursor.endEditBlock();
+    if (format)
+        formatRangeForReading(append ? start : 0, textDocument()->characterCount() - 1);
+}
+
+QString DocumentHandler::lineAt(int position) const
+{
+    QTextDocument *doc = textDocument();
+    if (!doc || position < 0 || position >= doc->characterCount())
+        return QString();
+    return doc->findBlock(position).text();
 }
 
 void DocumentHandler::formatForReading()

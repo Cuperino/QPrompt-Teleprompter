@@ -47,6 +47,7 @@
 #endif
 #include <kaboutdata.h>
 
+#include "apiserver.h"
 #include "colorchooserlocalizedcontext.h"
 
 // KColorChooser's QML module, built as a static library from 3rdparty/kcolorchooser.
@@ -307,6 +308,10 @@ KirigamiPlugin::getInstance().registerTypes();
     // Send context data from C++ to QML
     engine.rootContext()->setContextObject(new ColorChooserLocalizedContext(&engine));
     engine.rootContext()->setContextProperty(QStringLiteral("aboutData"), QVariant::fromValue(KAboutData::applicationData()));
+    // API HTTP locale (solo 127.0.0.1, con token) per controllare QPrompt dall'esterno.
+    auto *apiServer = new ApiServer(&app);
+    apiServer->start();
+    engine.rootContext()->setContextProperty(QStringLiteral("qpromptApi"), apiServer);
     if (positionalArguments.length())
         engine.rootContext()->setContextProperty(QStringLiteral("fileToOpen"), fileToOpen);
 #if defined(Q_OS_MACOS)

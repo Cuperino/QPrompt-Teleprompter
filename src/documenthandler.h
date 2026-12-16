@@ -233,6 +233,10 @@ public:
     Q_INVOKABLE void paste(bool withoutFormating);
     Q_INVOKABLE void paste();
     Q_INVOKABLE void formatForReading();
+    // API esterna: sostituisce (o aggiunge a) il testo dello script, con formattazione per la lettura opzionale.
+    Q_INVOKABLE void setScriptText(const QString &text, bool append, bool format);
+    Q_INVOKABLE QString lineAt(int position) const;
+    Q_INVOKABLE QString lastVoiceText() const { return m_voiceLastText; }
     void formatRangeForReading(int start, int end);
     bool karaokeEnabled() const { return m_karaokeEnabled; }
     void setKaraokeEnabled(bool enabled);
@@ -395,6 +399,7 @@ private:
     int m_voicePosition = 0;
     bool m_voiceSpeaking = false;
     int m_voiceLastIndex = -1; // ultima parola dello script riconosciuta
+    QString m_voiceLastText;   // ultimo testo sentito dal microfono
     void advanceVoiceLineIfDone();
     void onVoiceHeard(const QString &text, bool isFinal);
     void ensureVoiceFollower();

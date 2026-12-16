@@ -84,6 +84,7 @@ set(qprompt_cpp
     globalhotkeys.h globalhotkeys.cpp
     appcontroller.h appcontroller.cpp
     colorchooserlocalizedcontext.h colorchooserlocalizedcontext.cpp
+    apiserver.h apiserver.cpp
     ${qprompt_QM_LOADER}
 )
 if(HUNSPELL_ENABLED)
