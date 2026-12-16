@@ -39,6 +39,12 @@ public:
         m_lastHeard.clear();
     }
     int nextIndex() const { return m_next; }
+    // Sposta la posizione attesa (usato a fine riga).
+    void jumpTo(int index)
+    {
+        m_next = qBound(0, index, int(m_words.size()));
+        m_pending = -1;
+    }
 
     // Parole minime da riconoscere di fila per accettare uno spostamento di `delta` parole (positivo = avanti).
     static int wordsNeeded(int delta)

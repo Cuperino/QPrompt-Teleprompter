@@ -1460,16 +1460,19 @@ void DocumentHandler::setVoiceListening(bool listening)
         static const QRegularExpression word(QStringLiteral("[\\p{L}\\p{N}]+"));
         QStringList words;
         m_voiceWordPositions.clear();
+        m_voiceWordBlocks.clear();
         auto it = word.globalMatch(text.toLower());
         while (it.hasNext()) {
             const QRegularExpressionMatch match = it.next();
             words << match.captured();
             m_voiceWordPositions << int(match.capturedStart());
+            m_voiceWordBlocks << doc->findBlock(int(match.capturedStart())).blockNumber();
         }
         int startIndex = 0;
         while (startIndex < m_voiceWordPositions.size() && m_voiceWordPositions.at(startIndex) < m_karaokePosition)
             ++startIndex;
         m_voiceMatcher.setWords(words, startIndex);
+        m_voiceLastIndex = startIndex - 1;
         if (!m_voice) {
             auto *follower = new VoiceFollower(voiceModelPath());
             follower->moveToThread(&m_voiceThread);
@@ -1478,6 +1481,8 @@ void DocumentHandler::setVoiceListening(bool listening)
             connect(follower, &VoiceFollower::failed, this, &DocumentHandler::voiceFailed);
             connect(follower, &VoiceFollower::speakingChanged, this, [this](bool speaking) {
                 m_voiceSpeaking = speaking;
+                if (!speaking)
+                    advanceVoiceLineIfDone();
                 Q_EMIT voiceSpeakingChanged();
             });
             m_voice = follower;
@@ -1491,6 +1496,25 @@ void DocumentHandler::setVoiceListening(bool listening)
     Q_EMIT voiceListeningChanged();
 }
 
+// Se taci e alla riga attiva mancava al massimo una parola (spesso l'ultima è stata sentita male), passa alla successiva.
+void DocumentHandler::advanceVoiceLineIfDone()
+{
+    const int last = m_voiceLastIndex;
+    const int total = int(m_voiceWordPositions.size());
+    if (last < 0 || last >= total)
+        return;
+    int next = last + 1;
+    while (next < total && m_voiceWordBlocks.at(next) == m_voiceWordBlocks.at(last))
+        ++next;
+    const int remaining = next - last - 1;
+    if (remaining < 1 || remaining > 1 || next >= total)
+        return;
+    m_voiceMatcher.jumpTo(next);
+    m_voiceLastIndex = next - 1;
+    m_voicePosition = m_voiceWordPositions.at(next);
+    Q_EMIT voicePositionChanged();
+}
+
 void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
 {
     const int index = m_voiceMatcher.update(VoiceMatch::tokens(text), isFinal);
@@ -1499,7 +1523,12 @@ void DocumentHandler::onVoiceHeard(const QString &text, bool isFinal)
         qWarning().noquote() << "VOCE" << (isFinal ? "F" : "p") << text << "-> parola" << index << "prossima" << m_voiceMatcher.nextIndex();
     if (index < 0 || index >= m_voiceWordPositions.size())
         return;
-    m_voicePosition = m_voiceWordPositions.at(index);
+    // Finita l'ultima parola della riga: la riga attiva passa subito alla successiva.
+    int target = index;
+    if (index + 1 < m_voiceWordPositions.size() && m_voiceWordBlocks.at(index + 1) != m_voiceWordBlocks.at(index))
+        target = index + 1;
+    m_voiceLastIndex = index;
+    m_voicePosition = m_voiceWordPositions.at(target);
     Q_EMIT voicePositionChanged();
 }
 #else

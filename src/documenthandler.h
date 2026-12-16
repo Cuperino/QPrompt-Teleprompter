@@ -389,9 +389,12 @@ private:
     QObject *m_voice = nullptr;
     VoiceMatch::Matcher m_voiceMatcher;
     QList<int> m_voiceWordPositions;
+    QList<int> m_voiceWordBlocks; // numero di riga (blocco) di ogni parola dello script
     bool m_voiceListening = false;
     int m_voicePosition = 0;
     bool m_voiceSpeaking = false;
+    int m_voiceLastIndex = -1; // ultima parola dello script riconosciuta
+    void advanceVoiceLineIfDone();
     void onVoiceHeard(const QString &text, bool isFinal);
     bool m_spellCheckEnabled = true;
 #endif
